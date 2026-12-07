@@ -1,0 +1,13 @@
+_meta:
+  type: "internalusers"
+  config_version: 2
+admin:
+  hash: "__GENERATE_ADMIN_HASH__"
+  reserved: true
+  backend_roles:
+    - "admin"
+  description: "Local development administrator"
+kibanaserver:
+  hash: "__GENERATE_DASHBOARD_HASH__"
+  reserved: true
+  description: "Local Wazuh dashboard service account"

@@ -1,0 +1,80 @@
+﻿{
+    "schema_version":  "1.0",
+    "capture_kind":  "verified_wazuh_sca_before_after",
+    "provenance":  "Actual Wazuh API SCA results for controlled Lab 5 fixtures.",
+    "captured_at":  "2026-12-05T13:37:33.2421871Z",
+    "wazuh_version":  "4.14.11",
+    "agent_id":  "001",
+    "policy_id":  "logmanthan_lab05_sca_v1",
+    "policy_name":  "LogManthan Lab 5 Controlled Configuration Assessment",
+    "initial_capture":  "verified-initial-assessment.json",
+    "post_capture":  "verified-post-remediation-assessment.json",
+    "initial_score":  20,
+    "post_remediation_score":  100,
+    "score_improvement_percentage_points":  80,
+    "remediated_check_count":  8,
+    "remaining_failed_checks":  0,
+    "transitions":  [
+                        {
+                            "check_id":  "105501",
+                            "title":  "Training SSH: password authentication disabled",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set PasswordAuthentication no in the Lab 5 training sshd_config fixture."
+                        },
+                        {
+                            "check_id":  "105502",
+                            "title":  "Training SSH: root login disabled",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set PermitRootLogin no in the Lab 5 training sshd_config fixture."
+                        },
+                        {
+                            "check_id":  "105503",
+                            "title":  "Training password policy: minimum length is at least 14",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set MIN_PASSWORD_LENGTH=14 or higher in the Lab 5 training password-policy.conf fixture."
+                        },
+                        {
+                            "check_id":  "105504",
+                            "title":  "Training password policy: complexity enabled",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set PASSWORD_COMPLEXITY=enabled in the Lab 5 training password-policy.conf fixture."
+                        },
+                        {
+                            "check_id":  "105505",
+                            "title":  "Training application: debug mode disabled",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set DEBUG_MODE=false in the Lab 5 training app.conf fixture."
+                        },
+                        {
+                            "check_id":  "105506",
+                            "title":  "Training application: logging has an approved destination",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set LOG_DESTINATION=file or LOG_DESTINATION=syslog in the Lab 5 training app.conf fixture."
+                        },
+                        {
+                            "check_id":  "105507",
+                            "title":  "Training web application: HTTPS and HSTS enforced",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set FORCE_HTTPS=true and HSTS=true in the Lab 5 training app.conf fixture."
+                        },
+                        {
+                            "check_id":  "105508",
+                            "title":  "Training account: default account disabled",
+                            "before":  "failed",
+                            "after":  "passed",
+                            "remediation":  "Set DEFAULT_ACCOUNT_ENABLED=false in the Lab 5 training default-account.conf fixture."
+                        }
+                    ],
+    "indexed_alerts":  {
+                           "remediated":  8,
+                           "initial":  8,
+                           "note":  "SCA indexed alerts are status-change history; current state is from the authenticated Wazuh API."
+                       }
+}

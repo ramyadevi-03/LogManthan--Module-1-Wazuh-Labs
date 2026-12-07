@@ -1,0 +1,930 @@
+﻿{
+  "capture_kind": "native_wazuh_logtest_sessions",
+  "captured_at": "2026-12-04T12:48:04.093752+00:00",
+  "provenance": "actual Wazuh Logtest output from controlled synthetic event sequences",
+  "sessions": [
+    {
+      "events": [
+        {
+          "alert_generated": true,
+          "decoder": {
+            "name": "sshd",
+            "parent": "sshd",
+            "srcip": "192.0.2.77",
+            "srcuser": "analyst"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "builtin-ssh",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "sshd",
+            "timestamp": "Dec 04 16:55:00"
+          },
+          "raw": "Dec 04 16:55:00 lab03-reference sshd[1122]: Failed password for invalid user analyst from 192.0.2.77 port 52344 ssh2",
+          "rule": {
+            "description": "sshd: Attempt to login using a non-existent user",
+            "firedtimes": "1",
+            "gdpr": [
+              "IV_35.7.d",
+              "IV_32.2"
+            ],
+            "gpg13": [
+              "7.1"
+            ],
+            "groups": [
+              "syslog",
+              "sshd",
+              "authentication_failed",
+              "invalid_login"
+            ],
+            "hipaa": [
+              "164.312.b"
+            ],
+            "id": "5710",
+            "level": "5",
+            "mail": "False",
+            "mitre.id": [
+              "T1110.001",
+              "T1021.004"
+            ],
+            "mitre.tactic": [
+              "Credential Access",
+              "Lateral Movement"
+            ],
+            "mitre.technique": [
+              "Password Guessing",
+              "SSH"
+            ],
+            "nist_800_53": [
+              "AU.14",
+              "AC.7",
+              "AU.6"
+            ],
+            "pci_dss": [
+              "10.2.4",
+              "10.2.5",
+              "10.6.1"
+            ],
+            "tsc": [
+              "CC6.1",
+              "CC6.8",
+              "CC7.2",
+              "CC7.3"
+            ]
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 16:55:00 lab03-reference sshd[1122]: Failed password for invalid user analyst from 192.0.2.77 port 52344 ssh2'\n\ttimestamp: 'Dec 04 16:55:00'\n\thostname: 'lab03-reference'\n\tprogram_name: 'sshd'\n\n**Phase 2: Completed decoding.\n\tname: 'sshd'\n\tparent: 'sshd'\n\tsrcip: '192.0.2.77'\n\tsrcuser: 'analyst'\n\n**Phase 3: Completed filtering (rules).\n\tid: '5710'\n\tlevel: '5'\n\tdescription: 'sshd: Attempt to login using a non-existent user'\n\tgroups: '['syslog', 'sshd', 'authentication_failed', 'invalid_login']'\n\tfiredtimes: '1'\n\tgdpr: '['IV_35.7.d', 'IV_32.2']'\n\tgpg13: '['7.1']'\n\thipaa: '['164.312.b']'\n\tmail: 'False'\n\tmitre.id: '['T1110.001', 'T1021.004']'\n\tmitre.tactic: '['Credential Access', 'Lateral Movement']'\n\tmitre.technique: '['Password Guessing', 'SSH']'\n\tnist_800_53: '['AU.14', 'AC.7', 'AU.6']'\n\tpci_dss: '['10.2.4', '10.2.5', '10.6.1']'\n\ttsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "command": "/usr/bin/systemctl restart ssh",
+            "dstuser": "root",
+            "ftscomment": "First time user executed the sudo command",
+            "name": "sudo",
+            "parent": "sudo",
+            "pwd": "/home/alice",
+            "srcuser": "alice",
+            "tty": "pts/0"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "builtin-sudo",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "sudo",
+            "timestamp": "Dec 04 16:55:10"
+          },
+          "raw": "Dec 04 16:55:10 lab03-reference sudo[1205]: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart ssh",
+          "rule": {
+            "description": "First time user executed sudo.",
+            "firedtimes": "1",
+            "groups": [
+              "syslog",
+              "sudo"
+            ],
+            "id": "5403",
+            "level": "4",
+            "mail": "False",
+            "mitre.id": [
+              "T1548.003"
+            ],
+            "mitre.tactic": [
+              "Privilege Escalation",
+              "Defense Evasion"
+            ],
+            "mitre.technique": [
+              "Sudo and Sudo Caching"
+            ]
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 16:55:10 lab03-reference sudo[1205]: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart ssh'\n\ttimestamp: 'Dec 04 16:55:10'\n\thostname: 'lab03-reference'\n\tprogram_name: 'sudo'\n\n**Phase 2: Completed decoding.\n\tname: 'sudo'\n\tparent: 'sudo'\n\tftscomment: 'First time user executed the sudo command'\n\tcommand: '/usr/bin/systemctl restart ssh'\n\tdstuser: 'root'\n\tpwd: '/home/alice'\n\tsrcuser: 'alice'\n\ttty: 'pts/0'\n\n**Phase 3: Completed filtering (rules).\n\tid: '5403'\n\tlevel: '4'\n\tdescription: 'First time user executed sudo.'\n\tgroups: '['syslog', 'sudo']'\n\tfiredtimes: '1'\n\tmail: 'False'\n\tmitre.id: '['T1548.003']'\n\tmitre.tactic: '['Privilege Escalation', 'Defense Evasion']'\n\tmitre.technique: '['Sudo and Sudo Caching']'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": false,
+          "decoder": {
+            "name": "systemd"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "builtin-systemd",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "systemd",
+            "timestamp": "Dec 04 16:55:20"
+          },
+          "raw": "Dec 04 16:55:20 lab03-reference systemd[1]: Started Daily apt download activities.",
+          "rule": {
+            "description": "Systemd rules",
+            "firedtimes": "1",
+            "groups": [
+              "local",
+              "systemd"
+            ],
+            "id": "40700",
+            "level": "0",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 16:55:20 lab03-reference systemd[1]: Started Daily apt download activities.'\n\ttimestamp: 'Dec 04 16:55:20'\n\thostname: 'lab03-reference'\n\tprogram_name: 'systemd'\n\n**Phase 2: Completed decoding.\n\tname: 'systemd'\n\n**Phase 3: Completed filtering (rules).\n\tid: '40700'\n\tlevel: '0'\n\tdescription: 'Systemd rules'\n\tgroups: '['local', 'systemd']'\n\tfiredtimes: '1'\n\tmail: 'False'"
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "id": "401",
+            "name": "web-accesslog",
+            "protocol": "GET",
+            "srcip": "203.0.113.42",
+            "url": "/account"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "builtin-web",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "apache_access",
+            "timestamp": "Dec 04 16:55:30"
+          },
+          "raw": "Dec 04 16:55:30 lab03-reference apache_access: 203.0.113.42 - alice [04/Dec/2026:16:55:30 +0000] \"GET /account HTTP/1.1\" 401 512 \"-\" \"curl/8.5.0\"",
+          "rule": {
+            "description": "Web server 400 error code.",
+            "firedtimes": "1",
+            "gdpr": [
+              "IV_35.7.d"
+            ],
+            "groups": [
+              "web",
+              "accesslog",
+              "attack"
+            ],
+            "id": "31101",
+            "level": "5",
+            "mail": "False",
+            "nist_800_53": [
+              "SA.11",
+              "SI.4"
+            ],
+            "pci_dss": [
+              "6.5",
+              "11.4"
+            ],
+            "tsc": [
+              "CC6.6",
+              "CC7.1",
+              "CC8.1",
+              "CC6.1",
+              "CC6.8",
+              "CC7.2",
+              "CC7.3"
+            ]
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 16:55:30 lab03-reference apache_access: 203.0.113.42 - alice [04/Dec/2026:16:55:30 +0000] \"GET /account HTTP/1.1\" 401 512 \"-\" \"curl/8.5.0\"'\n\ttimestamp: 'Dec 04 16:55:30'\n\thostname: 'lab03-reference'\n\tprogram_name: 'apache_access'\n\n**Phase 2: Completed decoding.\n\tname: 'web-accesslog'\n\tid: '401'\n\tprotocol: 'GET'\n\tsrcip: '203.0.113.42'\n\turl: '/account'\n\n**Phase 3: Completed filtering (rules).\n\tid: '31101'\n\tlevel: '5'\n\tdescription: 'Web server 400 error code.'\n\tgroups: '['web', 'accesslog', 'attack']'\n\tfiredtimes: '1'\n\tgdpr: '['IV_35.7.d']'\n\tmail: 'False'\n\tnist_800_53: '['SA.11', 'SI.4']'\n\tpci_dss: '['6.5', '11.4']'\n\ttsc: '['CC6.6', 'CC7.1', 'CC8.1', 'CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'\n**Alert to be generated."
+        }
+      ],
+      "session_id": "builtin-rules"
+    },
+    {
+      "events": [
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.0.10",
+            "srcuser": "alice",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "failed-auth",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:00:00"
+          },
+          "raw": "Dec 04 17:00:00 lab03-reference lmapp: user=alice srcip=10.30.0.10 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:00:00 lab03-reference lmapp: user=alice srcip=10.30.0.10 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:00:00'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.0.10'\n\tsrcuser: 'alice'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '1'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "access",
+            "app": "lab03-vault",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.0.11",
+            "srcuser": "bob",
+            "status": "denied"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "access-denied",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:00:01"
+          },
+          "raw": "Dec 04 17:00:01 lab03-reference lmapp: user=bob srcip=10.30.0.11 app=lab03-vault action=access status=denied",
+          "rule": {
+            "description": "Lab 3: custom application denied protected-resource access.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_access_denied"
+            ],
+            "id": "100312",
+            "level": "7",
+            "mail": "True"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:00:01 lab03-reference lmapp: user=bob srcip=10.30.0.11 app=lab03-vault action=access status=denied'\n\ttimestamp: 'Dec 04 17:00:01'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'access'\n\tapp: 'lab03-vault'\n\tsrcip: '10.30.0.11'\n\tsrcuser: 'bob'\n\tstatus: 'denied'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100312'\n\tlevel: '7'\n\tdescription: 'Lab 3: custom application denied protected-resource access.'\n\tgroups: '['lab03', 'custom_app', 'lab03_access_denied']'\n\tfiredtimes: '1'\n\tmail: 'True'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "config_change",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.0.12",
+            "srcuser": "admin",
+            "status": "success"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "config-change",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:00:02"
+          },
+          "raw": "Dec 04 17:00:02 lab03-reference lmapp: user=admin srcip=10.30.0.12 app=lab03-portal action=config_change status=success",
+          "rule": {
+            "description": "Lab 3: custom application configuration changed.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_configuration_change"
+            ],
+            "id": "100313",
+            "level": "8",
+            "mail": "True"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:00:02 lab03-reference lmapp: user=admin srcip=10.30.0.12 app=lab03-portal action=config_change status=success'\n\ttimestamp: 'Dec 04 17:00:02'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'config_change'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.0.12'\n\tsrcuser: 'admin'\n\tstatus: 'success'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100313'\n\tlevel: '8'\n\tdescription: 'Lab 3: custom application configuration changed.'\n\tgroups: '['lab03', 'custom_app', 'lab03_configuration_change']'\n\tfiredtimes: '1'\n\tmail: 'True'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": false,
+          "decoder": {
+            "action": "health_check",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.0.13",
+            "srcuser": "monitor",
+            "status": "success"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "routine-health",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:00:03"
+          },
+          "raw": "Dec 04 17:00:03 lab03-reference lmapp: user=monitor srcip=10.30.0.13 app=lab03-portal action=health_check status=success",
+          "rule": {
+            "description": "Lab 3: routine application health check.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_routine"
+            ],
+            "id": "100314",
+            "level": "0",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:00:03 lab03-reference lmapp: user=monitor srcip=10.30.0.13 app=lab03-portal action=health_check status=success'\n\ttimestamp: 'Dec 04 17:00:03'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'health_check'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.0.13'\n\tsrcuser: 'monitor'\n\tstatus: 'success'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100314'\n\tlevel: '0'\n\tdescription: 'Lab 3: routine application health check.'\n\tgroups: '['lab03', 'custom_app', 'lab03_routine']'\n\tfiredtimes: '1'\n\tmail: 'False'"
+        },
+        {
+          "alert_generated": false,
+          "decoder": {
+            "action": "export",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.0.14",
+            "srcuser": "reporter",
+            "status": "success"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "parent-only",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:00:04"
+          },
+          "raw": "Dec 04 17:00:04 lab03-reference lmapp: user=reporter srcip=10.30.0.14 app=lab03-portal action=export status=success",
+          "rule": {
+            "description": "Lab 3: recognized custom application event.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_app_event"
+            ],
+            "id": "100310",
+            "level": "0",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:00:04 lab03-reference lmapp: user=reporter srcip=10.30.0.14 app=lab03-portal action=export status=success'\n\ttimestamp: 'Dec 04 17:00:04'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'export'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.0.14'\n\tsrcuser: 'reporter'\n\tstatus: 'success'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100310'\n\tlevel: '0'\n\tdescription: 'Lab 3: recognized custom application event.'\n\tgroups: '['lab03', 'custom_app', 'lab03_app_event']'\n\tfiredtimes: '1'\n\tmail: 'False'"
+        },
+        {
+          "alert_generated": false,
+          "decoder": {
+            "name": "lm_lab02_custom_app"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "malformed-custom",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:00:05"
+          },
+          "raw": "Dec 04 17:00:05 lab03-reference lmapp: user=alice srcip=10.30.0.10 app=lab03-portal action=login",
+          "rule": null,
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:00:05 lab03-reference lmapp: user=alice srcip=10.30.0.10 app=lab03-portal action=login'\n\ttimestamp: 'Dec 04 17:00:05'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app'"
+        }
+      ],
+      "session_id": "custom-event-types"
+    },
+    {
+      "events": [
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.10",
+            "srcuser": "alice",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "below-1",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:05:00"
+          },
+          "raw": "Dec 04 17:05:00 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:05:00 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:05:00'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.10'\n\tsrcuser: 'alice'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '1'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.10",
+            "srcuser": "alice",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "below-2",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:05:10"
+          },
+          "raw": "Dec 04 17:05:10 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "2",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:05:10 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:05:10'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.10'\n\tsrcuser: 'alice'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '2'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.10",
+            "srcuser": "alice",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "below-3",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:05:20"
+          },
+          "raw": "Dec 04 17:05:20 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "3",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:05:20 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:05:20'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.10'\n\tsrcuser: 'alice'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '3'\n\tmail: 'False'\n**Alert to be generated."
+        }
+      ],
+      "session_id": "frequency-below-threshold"
+    },
+    {
+      "events": [
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.11",
+            "srcuser": "bob",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "threshold-1",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:06:00"
+          },
+          "raw": "Dec 04 17:06:00 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:06:00 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:06:00'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.11'\n\tsrcuser: 'bob'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '1'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.11",
+            "srcuser": "bob",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "threshold-2",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:06:10"
+          },
+          "raw": "Dec 04 17:06:10 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "2",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:06:10 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:06:10'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.11'\n\tsrcuser: 'bob'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '2'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.11",
+            "srcuser": "bob",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "threshold-3",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:06:20"
+          },
+          "raw": "Dec 04 17:06:20 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "3",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:06:20 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:06:20'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.11'\n\tsrcuser: 'bob'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '3'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.11",
+            "srcuser": "bob",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "threshold-4",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:06:30"
+          },
+          "raw": "Dec 04 17:06:30 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: repeated application authentication failures from one source.",
+            "firedtimes": "1",
+            "frequency": "4",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_frequency",
+              "lab03_authentication_failed"
+            ],
+            "id": "100315",
+            "level": "10",
+            "mail": "True"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:06:30 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:06:30'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.11'\n\tsrcuser: 'bob'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100315'\n\tlevel: '10'\n\tdescription: 'Lab 3: repeated application authentication failures from one source.'\n\tgroups: '['lab03', 'custom_app', 'lab03_frequency', 'lab03_authentication_failed']'\n\tfiredtimes: '1'\n\tfrequency: '4'\n\tmail: 'True'\n**Alert to be generated."
+        }
+      ],
+      "session_id": "frequency-at-threshold"
+    },
+    {
+      "events": [
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.12",
+            "srcuser": "carol",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "mixed-1",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:07:00"
+          },
+          "raw": "Dec 04 17:07:00 lab03-reference lmapp: user=carol srcip=10.30.1.12 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:07:00 lab03-reference lmapp: user=carol srcip=10.30.1.12 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:07:00'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.12'\n\tsrcuser: 'carol'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '1'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.13",
+            "srcuser": "dave",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "mixed-2",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:07:10"
+          },
+          "raw": "Dec 04 17:07:10 lab03-reference lmapp: user=dave srcip=10.30.1.13 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "2",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:07:10 lab03-reference lmapp: user=dave srcip=10.30.1.13 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:07:10'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.13'\n\tsrcuser: 'dave'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '2'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.12",
+            "srcuser": "carol",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "mixed-3",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:07:20"
+          },
+          "raw": "Dec 04 17:07:20 lab03-reference lmapp: user=carol srcip=10.30.1.12 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "3",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:07:20 lab03-reference lmapp: user=carol srcip=10.30.1.12 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:07:20'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.12'\n\tsrcuser: 'carol'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '3'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.13",
+            "srcuser": "dave",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "mixed-4",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:07:30"
+          },
+          "raw": "Dec 04 17:07:30 lab03-reference lmapp: user=dave srcip=10.30.1.13 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "4",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:07:30 lab03-reference lmapp: user=dave srcip=10.30.1.13 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:07:30'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.13'\n\tsrcuser: 'dave'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '4'\n\tmail: 'False'\n**Alert to be generated."
+        }
+      ],
+      "session_id": "frequency-different-sources"
+    },
+    {
+      "events": [
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.14",
+            "srcuser": "erin",
+            "status": "failed"
+          },
+          "delay_before_seconds": 0,
+          "event_id": "outside-1",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:10:00"
+          },
+          "raw": "Dec 04 17:10:00 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "1",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:10:00 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:10:00'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.14'\n\tsrcuser: 'erin'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '1'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.14",
+            "srcuser": "erin",
+            "status": "failed"
+          },
+          "delay_before_seconds": 21,
+          "event_id": "outside-2",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:10:45"
+          },
+          "raw": "Dec 04 17:10:45 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "2",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:10:45 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:10:45'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.14'\n\tsrcuser: 'erin'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '2'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.14",
+            "srcuser": "erin",
+            "status": "failed"
+          },
+          "delay_before_seconds": 21,
+          "event_id": "outside-3",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:11:30"
+          },
+          "raw": "Dec 04 17:11:30 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "3",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:11:30 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:11:30'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.14'\n\tsrcuser: 'erin'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '3'\n\tmail: 'False'\n**Alert to be generated."
+        },
+        {
+          "alert_generated": true,
+          "decoder": {
+            "action": "login",
+            "app": "lab03-portal",
+            "name": "lm_lab02_custom_app_fields",
+            "parent": "lm_lab02_custom_app",
+            "srcip": "10.30.1.14",
+            "srcuser": "erin",
+            "status": "failed"
+          },
+          "delay_before_seconds": 21,
+          "event_id": "outside-4",
+          "no_decoder_matched": false,
+          "predecoder": {
+            "hostname": "lab03-reference",
+            "program_name": "lmapp",
+            "timestamp": "Dec 04 17:12:15"
+          },
+          "raw": "Dec 04 17:12:15 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed",
+          "rule": {
+            "description": "Lab 3: custom application authentication failure.",
+            "firedtimes": "4",
+            "groups": [
+              "lab03",
+              "custom_app",
+              "lab03_authentication_failed"
+            ],
+            "id": "100311",
+            "level": "5",
+            "mail": "False"
+          },
+          "transcript": "**Phase 1: Completed pre-decoding.\n\tfull event: 'Dec 04 17:12:15 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed'\n\ttimestamp: 'Dec 04 17:12:15'\n\thostname: 'lab03-reference'\n\tprogram_name: 'lmapp'\n\n**Phase 2: Completed decoding.\n\tname: 'lm_lab02_custom_app_fields'\n\tparent: 'lm_lab02_custom_app'\n\taction: 'login'\n\tapp: 'lab03-portal'\n\tsrcip: '10.30.1.14'\n\tsrcuser: 'erin'\n\tstatus: 'failed'\n\n**Phase 3: Completed filtering (rules).\n\tid: '100311'\n\tlevel: '5'\n\tdescription: 'Lab 3: custom application authentication failure.'\n\tgroups: '['lab03', 'custom_app', 'lab03_authentication_failed']'\n\tfiredtimes: '4'\n\tmail: 'False'\n**Alert to be generated."
+        }
+      ],
+      "session_id": "frequency-outside-timeframe"
+    }
+  ],
+  "wazuh_version": "Wazuh v4.14.11 - Wazuh Inc."
+}

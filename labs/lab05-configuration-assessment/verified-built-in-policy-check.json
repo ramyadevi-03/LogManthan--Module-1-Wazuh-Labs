@@ -1,0 +1,108 @@
+﻿{
+    "schema_version":  "1.0",
+    "capture_kind":  "verified_wazuh_builtin_sca_check",
+    "provenance":  "Actual authenticated Wazuh Manager API response for built-in CIS Amazon Linux 2023 policy and check 31139.",
+    "captured_at":  "2026-12-05T13:46:37.6245196Z",
+    "wazuh_version":  "4.14.11",
+    "agent_id":  "001",
+    "policy_id":  "cis_amazon_linux_2023",
+    "policy_summaries":  [
+                             {
+                                 "description":  "Training-only checks for isolated configuration fixtures. This policy does not assess host security.",
+                                 "end_scan":  "2026-12-05T13:45:53+00:00",
+                                 "fail":  8,
+                                 "hash_file":  "38957bc4f2099a5f9ec87e0e51dd721db0b3e54b7856ecc75a14feb50e7e3a53",
+                                 "invalid":  0,
+                                 "name":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                 "pass":  2,
+                                 "policy_id":  "logmanthan_lab05_sca_v1",
+                                 "references":  "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html",
+                                 "score":  20,
+                                 "start_scan":  "2026-12-05T13:45:53+00:00",
+                                 "total_checks":  10
+                             },
+                             {
+                                 "description":  "This document provides prescriptive guidance for establishing a secure configuration posture for Amazon Linux 2023 systems running on x86 and x64 platforms. This document was tested against Amazon Linux 2023.",
+                                 "end_scan":  "2026-12-05T13:45:50+00:00",
+                                 "fail":  46,
+                                 "hash_file":  "e0f6ad8f3a89b565e202847d8de6aa1c7f43894bc57ba23d583ea505617969e7",
+                                 "invalid":  88,
+                                 "name":  "CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.",
+                                 "pass":  49,
+                                 "policy_id":  "cis_amazon_linux_2023",
+                                 "references":  "https://www.cisecurity.org/cis-benchmarks/",
+                                 "score":  51,
+                                 "start_scan":  "2026-12-05T13:45:50+00:00",
+                                 "total_checks":  183
+                             }
+                         ],
+    "check":  {
+                  "command":  "sshd -T",
+                  "compliance":  [
+                                     {
+                                         "key":  "cis",
+                                         "value":  "5.2.7"
+                                     },
+                                     {
+                                         "key":  "cis_csc_v7",
+                                         "value":  "4.3"
+                                     },
+                                     {
+                                         "key":  "cis_csc_v8",
+                                         "value":  "5.4"
+                                     },
+                                     {
+                                         "key":  "cmmc_v2.0",
+                                         "value":  "AC.L2-3.1.5,AC.L2-3.1.6,AC.L2-3.1.7,SC.L2-3.13.3"
+                                     },
+                                     {
+                                         "key":  "iso_27001-2013",
+                                         "value":  "A.9.2.3"
+                                     },
+                                     {
+                                         "key":  "mitre_mitigations",
+                                         "value":  "M1042"
+                                     },
+                                     {
+                                         "key":  "mitre_tactics",
+                                         "value":  "TA0008"
+                                     },
+                                     {
+                                         "key":  "mitre_techniques",
+                                         "value":  "T1021"
+                                     },
+                                     {
+                                         "key":  "nist_sp_800-53",
+                                         "value":  "AC-6(2),AC-6(5)"
+                                     },
+                                     {
+                                         "key":  "pci_dss_v3.2.1",
+                                         "value":  "7.1,7.1.1,7.1.2,7.1.3"
+                                     },
+                                     {
+                                         "key":  "soc_2",
+                                         "value":  "CC6.1,CC6.3"
+                                     }
+                                 ],
+                  "condition":  "all",
+                  "description":  "The PermitRootLogin parameter specifies if the root user can log in using ssh. The default is no.",
+                  "file":  "/etc/ssh/sshd_config",
+                  "id":  31139,
+                  "policy_id":  "cis_amazon_linux_2023",
+                  "rationale":  "Disallowing root logins over SSH requires system admins to authenticate using their own individual account, then escalating to root via sudo or su. This in turn limits opportunity for non-repudiation and provides a clear audit trail in the event of a security incident.",
+                  "reason":  "Invalid path or wrong permissions to run command \u0027sshd -T\u0027",
+                  "remediation":  "Edit or create a file ending in *.conf in the /etc/ssh/sshd_config.d/ directory or the /etc/ssh/sshd_config file and set the PermitRootLogin parameter as follows: PermitRootLogin no Run the following command to comment out any PermitRootLogin parameter entries in files ending in *.conf in the /etc/ssh/sshd_config.d/ directory or the /etc/ssh/sshd_config file that include any setting other than no # grep -Pi \u0027^\\\\h*PermitRootLogin\\\\b\u0027 /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf | grep -Evi \u0027no\u0027 | while read -r l_out; do sed -ri \\\"/^\\\\s*PermitRootLogin\\\\s+/s/^/# /\\\" \\\"$(awk -F: \u0027{print $1}\u0027 \u003c\u003c\u003c $l_out)\\\";done.",
+                  "result":  "not applicable",
+                  "rules":  [
+                                {
+                                    "rule":  "c:sshd -T -\u003e r:^\\s*\\t*PermitRootLogin\\s+no",
+                                    "type":  "command"
+                                },
+                                {
+                                    "rule":  "f:/etc/ssh/sshd_config -\u003e r:^\\s*\\t*PermitRootLogin\\s+no",
+                                    "type":  "file"
+                                }
+                            ],
+                  "title":  "Ensure SSH root login is disabled."
+              }
+}

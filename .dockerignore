@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+answer_key_generator/keys
+datasets
+grading/reports
+infrastructure/wazuh-manager/config/wazuh_indexer_ssl_certs
+infrastructure/wazuh-manager/config/wazuh_indexer/internal_users.runtime.yml
+infrastructure/wazuh-manager/config/wazuh_dashboard/wazuh.runtime.yml
+**/runtime-data
+**/docker-data

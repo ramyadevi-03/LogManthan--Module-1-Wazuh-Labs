@@ -1,0 +1,80 @@
+﻿{
+  "checked_negative_source_ips": [
+    "10.30.99.28",
+    "10.30.99.29"
+  ],
+  "indexed_alert": {
+    "agent": {
+      "id": "001",
+      "ip": "192.168.160.5",
+      "name": "lab-linux-agent"
+    },
+    "data": {
+      "action": "login",
+      "app": "lab03-live-portal",
+      "srcip": "10.30.99.27",
+      "srcuser": "lab03-live-1307",
+      "status": "failed"
+    },
+    "decoder": {
+      "name": "lm_lab02_custom_app_fields",
+      "parent": "lm_lab02_custom_app"
+    },
+    "location": "/var/log/lab/lab03/events.log",
+    "rule": {
+      "description": "Lab 3: repeated application authentication failures from one source.",
+      "firedtimes": 1,
+      "frequency": 4,
+      "groups": [
+        "lab03",
+        "custom_app",
+        "lab03_frequency",
+        "lab03_authentication_failed"
+      ],
+      "id": "100315",
+      "level": 10,
+      "mail": true
+    },
+    "timestamp": "2026-12-04T13:08:55.737+0000"
+  },
+  "manager_alert": {
+    "agent": {
+      "id": "001",
+      "ip": "192.168.160.5",
+      "name": "lab-linux-agent"
+    },
+    "data": {
+      "action": "login",
+      "app": "lab03-live-portal",
+      "srcip": "10.30.99.27",
+      "srcuser": "lab03-live-1307",
+      "status": "failed"
+    },
+    "decoder": {
+      "name": "lm_lab02_custom_app_fields",
+      "parent": "lm_lab02_custom_app"
+    },
+    "location": "/var/log/lab/lab03/events.log",
+    "predecoder": {
+      "hostname": "lab03-reference",
+      "program_name": "lmapp",
+      "timestamp": "Dec 04 18:38:55"
+    },
+    "rule": {
+      "description": "Lab 3: repeated application authentication failures from one source.",
+      "firedtimes": 1,
+      "frequency": 4,
+      "groups": [
+        "lab03",
+        "custom_app",
+        "lab03_frequency",
+        "lab03_authentication_failed"
+      ],
+      "id": "100315",
+      "level": 10,
+      "mail": true
+    },
+    "timestamp": "2026-12-04T13:08:55.737+0000"
+  },
+  "status": "verified"
+}

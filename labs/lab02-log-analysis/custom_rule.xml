@@ -1,0 +1,7 @@
+<group name="lab02,log_analysis,">
+  <rule id="100210" level="3">
+    <decoded_as>lm_lab02_custom_app_fields</decoded_as>
+    <description>Lab 2 custom application decoder verification.</description>
+    <group>lab02_custom_decoder,</group>
+  </rule>
+</group>

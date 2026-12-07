@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lab 1 synthetic training scenario",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "student_id",
+    "lab_id",
+    "provenance",
+    "endpoints",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "student_id": {"type": "string", "minLength": 1},
+    "lab_id": {"const": "lab01"},
+    "provenance": {
+      "type": "object",
+      "required": ["dataset_type", "generated_from_real_wazuh_capture"],
+      "properties": {
+        "dataset_type": {"const": "synthetic_training_data"},
+        "generated_from_real_wazuh_capture": {"type": "boolean"},
+        "reference_capture": {
+          "type": "object",
+          "required": [
+            "wazuh_version",
+            "capture_timestamp",
+            "source_agent_id",
+            "source_agent_name",
+            "log_source",
+            "rule_id",
+            "severity"
+          ],
+          "properties": {
+            "wazuh_version": {"type": "string"},
+            "capture_timestamp": {"type": "string", "format": "date-time"},
+            "source_agent_id": {"type": "string"},
+            "source_agent_name": {"type": "string"},
+            "log_source": {"type": "string"},
+            "rule_id": {"type": "string"},
+            "severity": {"type": "integer", "minimum": 0, "maximum": 15}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"generated_from_real_wazuh_capture": {"const": true}},
+            "required": ["generated_from_real_wazuh_capture"]
+          },
+          "then": {"required": ["reference_capture"]},
+          "else": {"not": {"required": ["reference_capture"]}}
+        }
+      ]
+    },
+    "endpoints": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["agent_id", "hostname", "ip_address", "status", "os", "log_sources"],
+        "properties": {
+          "agent_id": {"type": "string", "pattern": "^\\d{3}$"},
+          "hostname": {"type": "string", "minLength": 1},
+          "ip_address": {"type": "string", "format": "ipv4"},
+          "status": {"enum": ["connected", "disconnected"]},
+          "os": {
+            "type": "object",
+            "required": ["platform", "name", "version"],
+            "properties": {
+              "platform": {"type": "string"},
+              "name": {"type": "string"},
+              "version": {"type": "string"}
+            }
+          },
+          "log_sources": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "timestamp",
+          "log_source",
+          "originating_agent_id",
+          "raw",
+          "provenance",
+          "alert"
+        ],
+        "properties": {
+          "event_id": {"type": "string"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "log_source": {"type": "string"},
+          "originating_agent_id": {"type": "string"},
+          "raw": {"type": "string"},
+          "provenance": {"const": "synthetic_training_data"},
+          "alert": {
+            "type": "object",
+            "required": ["rule_id", "severity", "description", "provenance"],
+            "properties": {
+              "rule_id": {"type": "string"},
+              "severity": {"type": "integer", "minimum": 0, "maximum": 15},
+              "description": {"type": "string"},
+              "provenance": {"const": "synthetic_training_data"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

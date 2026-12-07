@@ -1,0 +1,52 @@
+﻿{
+  "capture_kind": "installed_wazuh_builtin_rule_source",
+  "captured_at": "2026-12-04T12:41:59.419836+00:00",
+  "provenance": "rule XML captured from the running Wazuh manager ruleset; not modified",
+  "rules": {
+    "31101": [
+      {
+        "description": "Web server 400 error code.",
+        "groups": [
+          "attack,pci_dss_6.5,pci_dss_11.4,gdpr_IV_35.7.d,nist_800_53_SA.11,nist_800_53_SI.4,tsc_CC6.6,tsc_CC7.1,tsc_CC8.1,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,"
+        ],
+        "id": "31101",
+        "level": "5",
+        "source_file": "0245-web_rules.xml",
+        "source_xml": "<rule id=\"31101\" level=\"5\">\n    <if_sid>31100</if_sid>\n    <id>^4</id>\n    <description>Web server 400 error code.</description>\n    <group>attack,pci_dss_6.5,pci_dss_11.4,gdpr_IV_35.7.d,nist_800_53_SA.11,nist_800_53_SI.4,tsc_CC6.6,tsc_CC7.1,tsc_CC8.1,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>\n  </rule>"
+      }
+    ],
+    "40700": [
+      {
+        "description": "Systemd rules",
+        "groups": [],
+        "id": "40700",
+        "level": "0",
+        "source_file": "0285-systemd_rules.xml",
+        "source_xml": "<rule id=\"40700\" level=\"0\">\n    <program_name>^systemd$|^systemctl$</program_name>\n    <description>Systemd rules</description>\n  </rule>"
+      }
+    ],
+    "5403": [
+      {
+        "description": "First time user executed sudo.",
+        "groups": [],
+        "id": "5403",
+        "level": "4",
+        "source_file": "0020-syslog_rules.xml",
+        "source_xml": "<rule id=\"5403\" level=\"4\">\n    <if_sid>5400</if_sid>\n    <if_fts />\n    <description>First time user executed sudo.</description>\n    <mitre>\n      <id>T1548.003</id>\n    </mitre>\n  </rule>"
+      }
+    ],
+    "5710": [
+      {
+        "description": "sshd: Attempt to login using a non-existent user",
+        "groups": [
+          "authentication_failed,gdpr_IV_35.7.d,gdpr_IV_32.2,gpg13_7.1,hipaa_164.312.b,invalid_login,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AU.6,pci_dss_10.2.4,pci_dss_10.2.5,pci_dss_10.6.1,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,"
+        ],
+        "id": "5710",
+        "level": "5",
+        "source_file": "0095-sshd_rules.xml",
+        "source_xml": "<rule id=\"5710\" level=\"5\">\n    <if_sid>5700</if_sid>\n    <match>illegal user|invalid user</match>\n    <description>sshd: Attempt to login using a non-existent user</description>\n    <mitre>\n      <id>T1110.001</id>\n      <id>T1021.004</id>\n    </mitre>\n    <group>authentication_failed,gdpr_IV_35.7.d,gdpr_IV_32.2,gpg13_7.1,hipaa_164.312.b,invalid_login,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AU.6,pci_dss_10.2.4,pci_dss_10.2.5,pci_dss_10.6.1,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>\n  </rule>"
+      }
+    ]
+  },
+  "wazuh_version": "Wazuh v4.14.11 - Wazuh Inc."
+}

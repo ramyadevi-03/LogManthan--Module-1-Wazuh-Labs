@@ -1,0 +1,47 @@
+<group name="lab03,custom_app,">
+  <rule id="100310" level="0">
+    <if_sid>100210</if_sid>
+    <field name="app">^lab03-</field>
+    <description>Lab 3: recognized custom application event.</description>
+    <group>lab03_app_event,</group>
+  </rule>
+
+  <rule id="100311" level="5">
+    <if_sid>100310</if_sid>
+    <action>login</action>
+    <status>failed</status>
+    <description>Lab 3: custom application authentication failure.</description>
+    <group>lab03_authentication_failed,</group>
+  </rule>
+
+  <rule id="100312" level="7">
+    <if_sid>100310</if_sid>
+    <action>access</action>
+    <status>denied</status>
+    <description>Lab 3: custom application denied protected-resource access.</description>
+    <group>lab03_access_denied,</group>
+  </rule>
+
+  <rule id="100313" level="8">
+    <if_sid>100310</if_sid>
+    <action>config_change</action>
+    <status>success</status>
+    <description>Lab 3: custom application configuration changed.</description>
+    <group>lab03_configuration_change,</group>
+  </rule>
+
+  <rule id="100314" level="0">
+    <if_sid>100310</if_sid>
+    <action>health_check</action>
+    <status>success</status>
+    <description>Lab 3: routine application health check.</description>
+    <group>lab03_routine,</group>
+  </rule>
+
+  <rule id="100315" level="10" frequency="4" timeframe="60">
+    <if_matched_sid>100311</if_matched_sid>
+    <same_source_ip />
+    <description>Lab 3: repeated application authentication failures from one source.</description>
+    <group>lab03_frequency,lab03_authentication_failed,</group>
+  </rule>
+</group>

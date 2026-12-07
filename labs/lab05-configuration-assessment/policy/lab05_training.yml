@@ -1,0 +1,108 @@
+policy:
+  id: "logmanthan_lab05_sca_v1"
+  file: "lab05_training.yml"
+  name: "LogManthan Lab 5 Controlled Configuration Assessment"
+  description: "Training-only checks for isolated configuration fixtures. This policy does not assess host security."
+  references:
+    - "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html"
+
+variables:
+  $ssh_config: /opt/logmanthan-labs/lab05/live/ssh/sshd_config
+  $password_policy: /opt/logmanthan-labs/lab05/live/auth/password-policy.conf
+  $app_config: /opt/logmanthan-labs/lab05/live/application/app.conf
+  $account_config: /opt/logmanthan-labs/lab05/live/accounts/default-account.conf
+  $required_config: /opt/logmanthan-labs/lab05/live/security/required.conf
+  $security_directory: /opt/logmanthan-labs/lab05/live/security
+
+checks:
+  - id: 105501
+    title: "Training SSH: password authentication disabled"
+    description: "The isolated SSH configuration must explicitly disable password authentication."
+    rationale: "Disabling password-based login reduces password guessing exposure when key-based access is used."
+    remediation: "Set PasswordAuthentication no in the Lab 5 training sshd_config fixture."
+    condition: all
+    rules:
+      - 'f:$ssh_config -> r:^PasswordAuthentication\s+no$'
+
+  - id: 105502
+    title: "Training SSH: root login disabled"
+    description: "The isolated SSH configuration must explicitly disable direct root login."
+    rationale: "A named administrator account provides clearer accountability than direct root access."
+    remediation: "Set PermitRootLogin no in the Lab 5 training sshd_config fixture."
+    condition: all
+    rules:
+      - 'f:$ssh_config -> r:^PermitRootLogin\s+no$'
+
+  - id: 105503
+    title: "Training password policy: minimum length is at least 14"
+    description: "The sample password policy must require a minimum length of 14 characters."
+    rationale: "Longer passwords or passphrases increase resistance to guessing."
+    remediation: "Set MIN_PASSWORD_LENGTH=14 or higher in the Lab 5 training password-policy.conf fixture."
+    condition: all
+    rules:
+      - 'f:$password_policy -> n:^MIN_PASSWORD_LENGTH=(\d+)$ compare >= 14'
+
+  - id: 105504
+    title: "Training password policy: complexity enabled"
+    description: "The sample password policy must enable complexity checks."
+    rationale: "A password policy should reject weak, predictable credentials."
+    remediation: "Set PASSWORD_COMPLEXITY=enabled in the Lab 5 training password-policy.conf fixture."
+    condition: all
+    rules:
+      - 'f:$password_policy -> r:^PASSWORD_COMPLEXITY=enabled$'
+
+  - id: 105505
+    title: "Training application: debug mode disabled"
+    description: "The sample application configuration must not enable debug mode."
+    rationale: "Debug mode can expose diagnostic information and should not be enabled in the production-like training configuration."
+    remediation: "Set DEBUG_MODE=false in the Lab 5 training app.conf fixture."
+    condition: none
+    rules:
+      - 'f:$app_config -> r:^DEBUG_MODE=true$'
+
+  - id: 105506
+    title: "Training application: logging has an approved destination"
+    description: "Application logging must target either a file or syslog."
+    rationale: "A usable log destination supports monitoring and incident investigation."
+    remediation: "Set LOG_DESTINATION=file or LOG_DESTINATION=syslog in the Lab 5 training app.conf fixture."
+    condition: any
+    rules:
+      - 'f:$app_config -> r:^LOG_DESTINATION=file$'
+      - 'f:$app_config -> r:^LOG_DESTINATION=syslog$'
+
+  - id: 105507
+    title: "Training web application: HTTPS and HSTS enforced"
+    description: "The sample web configuration must enable HTTPS redirects and HSTS."
+    rationale: "Transport enforcement helps protect application traffic in the training scenario."
+    remediation: "Set FORCE_HTTPS=true and HSTS=true in the Lab 5 training app.conf fixture."
+    condition: all
+    rules:
+      - 'f:$app_config -> r:^FORCE_HTTPS=true$'
+      - 'f:$app_config -> r:^HSTS=true$'
+
+  - id: 105508
+    title: "Training account: default account disabled"
+    description: "The sample account configuration must disable its default account."
+    rationale: "Unused default accounts can provide predictable access paths."
+    remediation: "Set DEFAULT_ACCOUNT_ENABLED=false in the Lab 5 training default-account.conf fixture."
+    condition: all
+    rules:
+      - 'f:$account_config -> r:^DEFAULT_ACCOUNT_ENABLED=false$'
+
+  - id: 105509
+    title: "Training security: required configuration file exists"
+    description: "The dedicated training security configuration file must exist."
+    rationale: "A known configuration location makes the sample control explicit and auditable."
+    remediation: "Restore the Lab 5 training fixture security/required.conf."
+    condition: all
+    rules:
+      - 'f:$required_config'
+
+  - id: 105510
+    title: "Training security: dedicated security directory exists"
+    description: "The dedicated training security configuration directory must exist."
+    rationale: "Separating security configuration improves organization and review."
+    remediation: "Restore the Lab 5 training security directory."
+    condition: all
+    rules:
+      - 'd:$security_directory'

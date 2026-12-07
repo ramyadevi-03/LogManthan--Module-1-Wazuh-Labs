@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "capture_kind": "controlled_rule_tests",
+  "provenance": "synthetic input lines for live Wazuh 4.14.11 wazuh-logtest validation",
+  "sessions": [
+    {
+      "session_id": "builtin-rules",
+      "events": [
+        {
+          "event_id": "builtin-ssh",
+          "raw": "Dec 04 16:55:00 lab03-reference sshd[1122]: Failed password for invalid user analyst from 192.0.2.77 port 52344 ssh2"
+        },
+        {
+          "event_id": "builtin-sudo",
+          "raw": "Dec 04 16:55:10 lab03-reference sudo[1205]: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart ssh"
+        },
+        {
+          "event_id": "builtin-systemd",
+          "raw": "Dec 04 16:55:20 lab03-reference systemd[1]: Started Daily apt download activities."
+        },
+        {
+          "event_id": "builtin-web",
+          "raw": "Dec 04 16:55:30 lab03-reference apache_access: 203.0.113.42 - alice [04/Dec/2026:16:55:30 +0000] \"GET /account HTTP/1.1\" 401 512 \"-\" \"curl/8.5.0\""
+        }
+      ]
+    },
+    {
+      "session_id": "custom-event-types",
+      "events": [
+        {
+          "event_id": "failed-auth",
+          "raw": "Dec 04 17:00:00 lab03-reference lmapp: user=alice srcip=10.30.0.10 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "access-denied",
+          "raw": "Dec 04 17:00:01 lab03-reference lmapp: user=bob srcip=10.30.0.11 app=lab03-vault action=access status=denied"
+        },
+        {
+          "event_id": "config-change",
+          "raw": "Dec 04 17:00:02 lab03-reference lmapp: user=admin srcip=10.30.0.12 app=lab03-portal action=config_change status=success"
+        },
+        {
+          "event_id": "routine-health",
+          "raw": "Dec 04 17:00:03 lab03-reference lmapp: user=monitor srcip=10.30.0.13 app=lab03-portal action=health_check status=success"
+        },
+        {
+          "event_id": "parent-only",
+          "raw": "Dec 04 17:00:04 lab03-reference lmapp: user=reporter srcip=10.30.0.14 app=lab03-portal action=export status=success"
+        },
+        {
+          "event_id": "malformed-custom",
+          "raw": "Dec 04 17:00:05 lab03-reference lmapp: user=alice srcip=10.30.0.10 app=lab03-portal action=login"
+        }
+      ]
+    },
+    {
+      "session_id": "frequency-below-threshold",
+      "events": [
+        {
+          "event_id": "below-1",
+          "raw": "Dec 04 17:05:00 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "below-2",
+          "raw": "Dec 04 17:05:10 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "below-3",
+          "raw": "Dec 04 17:05:20 lab03-reference lmapp: user=alice srcip=10.30.1.10 app=lab03-portal action=login status=failed"
+        }
+      ]
+    },
+    {
+      "session_id": "frequency-at-threshold",
+      "events": [
+        {
+          "event_id": "threshold-1",
+          "raw": "Dec 04 17:06:00 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "threshold-2",
+          "raw": "Dec 04 17:06:10 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "threshold-3",
+          "raw": "Dec 04 17:06:20 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "threshold-4",
+          "raw": "Dec 04 17:06:30 lab03-reference lmapp: user=bob srcip=10.30.1.11 app=lab03-portal action=login status=failed"
+        }
+      ]
+    },
+    {
+      "session_id": "frequency-different-sources",
+      "events": [
+        {
+          "event_id": "mixed-1",
+          "raw": "Dec 04 17:07:00 lab03-reference lmapp: user=carol srcip=10.30.1.12 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "mixed-2",
+          "raw": "Dec 04 17:07:10 lab03-reference lmapp: user=dave srcip=10.30.1.13 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "mixed-3",
+          "raw": "Dec 04 17:07:20 lab03-reference lmapp: user=carol srcip=10.30.1.12 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "mixed-4",
+          "raw": "Dec 04 17:07:30 lab03-reference lmapp: user=dave srcip=10.30.1.13 app=lab03-portal action=login status=failed"
+        }
+      ]
+    },
+    {
+      "session_id": "frequency-outside-timeframe",
+      "events": [
+        {
+          "event_id": "outside-1",
+          "raw": "Dec 04 17:10:00 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "outside-2",
+          "delay_before_seconds": 21,
+          "raw": "Dec 04 17:10:45 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "outside-3",
+          "delay_before_seconds": 21,
+          "raw": "Dec 04 17:11:30 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed"
+        },
+        {
+          "event_id": "outside-4",
+          "delay_before_seconds": 21,
+          "raw": "Dec 04 17:12:15 lab03-reference lmapp: user=erin srcip=10.30.1.14 app=lab03-portal action=login status=failed"
+        }
+      ]
+    }
+  ]
+}

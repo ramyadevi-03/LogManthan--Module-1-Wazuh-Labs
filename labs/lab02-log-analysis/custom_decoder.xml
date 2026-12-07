@@ -1,0 +1,11 @@
+<decoder name="lm_lab02_custom_app">
+  <program_name>lmapp</program_name>
+</decoder>
+
+<decoder name="lm_lab02_custom_app_fields">
+  <parent>lm_lab02_custom_app</parent>
+  <use_own_name>true</use_own_name>
+  <prematch type="pcre2">^user=\S+\s+srcip=\S+\s+app=\S+\s+action=\S+\s+status=\S+$</prematch>
+  <regex>^user=(\S+)\s+srcip=(\S+)\s+app=(\S+)\s+action=(\S+)\s+status=(\S+)$</regex>
+  <order>srcuser,srcip,app,action,status</order>
+</decoder>

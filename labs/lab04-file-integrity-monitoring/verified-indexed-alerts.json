@@ -1,0 +1,415 @@
+﻿{
+    "provenance":  "Actual indexed Wazuh 4.14.11 alerts; agent IP omitted.",
+    "capture_kind":  "verified_wazuh_fim_indexer_alerts",
+    "schema_version":  "1.0",
+    "indexed_alerts":  [
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_new_entry"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "File added to the system.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_added",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "554",
+                                            "level":  5
+                                        },
+                               "syscheck":  {
+                                                "event":  "added",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2393911,
+                                                "md5_after":  "9057547f7d73809e0c02e337faf60c27",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:23",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-created.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "396fb3bfda9a724f3b0596e762512c33cb6ea89d",
+                                                "sha256_after":  "09c2420f636c0e45bbca48f25515096a8395c2aa99ce93819c4371f745b58596",
+                                                "size_after":  "54",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:23.215+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_new_entry"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "File added to the system.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_added",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "554",
+                                            "level":  5
+                                        },
+                               "syscheck":  {
+                                                "event":  "added",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2394260,
+                                                "md5_after":  "d55658f2857cf070dc30059fbb96db30",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:27",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-modify.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "c0b7d240ca0a8081c2d3f08644ffe7c4163e8c87",
+                                                "sha256_after":  "eb340912f417a7995abdcc3ce71ab6ecf36912b0234febb66de4cd9fea920c94",
+                                                "size_after":  "56",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:27.306+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_integrity_changed"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "Integrity checksum changed.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_modified",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "550",
+                                            "level":  7
+                                        },
+                               "syscheck":  {
+                                                "changed_attributes":  [
+                                                                           "size",
+                                                                           "mtime",
+                                                                           "md5",
+                                                                           "sha1",
+                                                                           "sha256"
+                                                                       ],
+                                                "event":  "modified",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2394260,
+                                                "md5_after":  "b28a49a17bcdbfd02c1e966556246881",
+                                                "md5_before":  "d55658f2857cf070dc30059fbb96db30",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:31",
+                                                "mtime_before":  "2026-12-04T14:44:27",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-modify.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "334b478a0e1e9afd32bf20b00287c8b5b58ed5c9",
+                                                "sha1_before":  "c0b7d240ca0a8081c2d3f08644ffe7c4163e8c87",
+                                                "sha256_after":  "adcdc9b86a44ee468889ed9fcbf81688d2b068ca6dcc582289e78e0bf8419e3e",
+                                                "sha256_before":  "eb340912f417a7995abdcc3ce71ab6ecf36912b0234febb66de4cd9fea920c94",
+                                                "size_after":  "78",
+                                                "size_before":  "56",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:31.134+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_new_entry"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "File added to the system.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_added",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "554",
+                                            "level":  5
+                                        },
+                               "syscheck":  {
+                                                "event":  "added",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2398180,
+                                                "md5_after":  "3204df90d9f6ca7519e56d05289f8ea2",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:34",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-delete.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "853f5df500efed980dbe158adc8dc833cb05a2ad",
+                                                "sha256_after":  "5e32cfa9aa15832e8667d05d1be6a1e16367c7f92103dc25661f3b13377ad7d9",
+                                                "size_after":  "55",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:35.006+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_deleted"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "File deleted.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_deleted",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "553",
+                                            "level":  7
+                                        },
+                               "syscheck":  {
+                                                "event":  "deleted",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2398180,
+                                                "md5_after":  "3204df90d9f6ca7519e56d05289f8ea2",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:34",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-delete.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "853f5df500efed980dbe158adc8dc833cb05a2ad",
+                                                "sha256_after":  "5e32cfa9aa15832e8667d05d1be6a1e16367c7f92103dc25661f3b13377ad7d9",
+                                                "size_after":  "55",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:38.960+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_new_entry"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "File added to the system.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_added",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "554",
+                                            "level":  5
+                                        },
+                               "syscheck":  {
+                                                "event":  "added",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2394738,
+                                                "md5_after":  "5cb712da977a71e0cdd053d1e00eb326",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:42",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-permissions.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "2271b443c4049f4e767f2a3a24c40c3b5ef25325",
+                                                "sha256_after":  "7c3862cb0993519b94e44559dd992135330cf7c6a85a301ebfd13c9eea74a169",
+                                                "size_after":  "56",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:42.911+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_integrity_changed"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "Integrity checksum changed.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_modified",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "550",
+                                            "level":  7
+                                        },
+                               "syscheck":  {
+                                                "changed_attributes":  [
+                                                                           "permission"
+                                                                       ],
+                                                "event":  "modified",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2394738,
+                                                "md5_after":  "5cb712da977a71e0cdd053d1e00eb326",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:42",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-permissions.txt",
+                                                "perm_after":  "rw-------",
+                                                "perm_before":  "rw-r--r--",
+                                                "sha1_after":  "2271b443c4049f4e767f2a3a24c40c3b5ef25325",
+                                                "sha256_after":  "7c3862cb0993519b94e44559dd992135330cf7c6a85a301ebfd13c9eea74a169",
+                                                "size_after":  "56",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:47.043+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_new_entry"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "File added to the system.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_added",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "554",
+                                            "level":  5
+                                        },
+                               "syscheck":  {
+                                                "event":  "added",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2394713,
+                                                "md5_after":  "1c59cc1b7fb25332348fcff41f13be15",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:50",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-owner.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "1a56f29632192fbea134960e60693c645423a3d0",
+                                                "sha256_after":  "367595b6ed098763111d61ebb6cb98ecde3c71c068bdd43e9dbde8d01e569c6f",
+                                                "size_after":  "54",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:50.925+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_integrity_changed"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "Integrity checksum changed.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_modified",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "550",
+                                            "level":  7
+                                        },
+                               "syscheck":  {
+                                                "changed_attributes":  [
+                                                                           "uid",
+                                                                           "gid",
+                                                                           "user_name",
+                                                                           "group_name"
+                                                                       ],
+                                                "event":  "modified",
+                                                "gid_after":  "65534",
+                                                "gid_before":  "0",
+                                                "gname_after":  "nobody",
+                                                "gname_before":  "root",
+                                                "inode_after":  2394713,
+                                                "md5_after":  "1c59cc1b7fb25332348fcff41f13be15",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:44:50",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-owner.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "1a56f29632192fbea134960e60693c645423a3d0",
+                                                "sha256_after":  "367595b6ed098763111d61ebb6cb98ecde3c71c068bdd43e9dbde8d01e569c6f",
+                                                "size_after":  "54",
+                                                "uid_after":  "65534",
+                                                "uid_before":  "0",
+                                                "uname_after":  "nobody",
+                                                "uname_before":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:44:54.748+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "decoder":  {
+                                               "name":  "syscheck_new_entry"
+                                           },
+                               "location":  "syscheck",
+                               "rule":  {
+                                            "description":  "File added to the system.",
+                                            "groups":  [
+                                                           "ossec",
+                                                           "syscheck",
+                                                           "syscheck_entry_added",
+                                                           "syscheck_file"
+                                                       ],
+                                            "id":  "554",
+                                            "level":  5
+                                        },
+                               "syscheck":  {
+                                                "event":  "added",
+                                                "gid_after":  "0",
+                                                "gname_after":  "root",
+                                                "inode_after":  2398221,
+                                                "md5_after":  "56ea13e6a37e438067d4bb61aaab117e",
+                                                "mode":  "realtime",
+                                                "mtime_after":  "2026-12-04T14:45:17",
+                                                "path":  "/opt/logmanthan-labs/lab04/monitored/lab04-r4-20261204T144419-b57c8f34-restart.txt",
+                                                "perm_after":  "rw-r--r--",
+                                                "sha1_after":  "dade4462077a607f9160e22caeecff924c921ffb",
+                                                "sha256_after":  "5303855fca28aec44433e5028e8abb031eed04bb2fd6a731b38e99ebafe2836b",
+                                                "size_after":  "61",
+                                                "uid_after":  "0",
+                                                "uname_after":  "root"
+                                            },
+                               "timestamp":  "2026-12-04T14:45:17.192+0000"
+                           }
+                       ],
+    "captured_at":  "2026-12-04T14:45:24.3068575Z",
+    "run_id":  "r4-20261204T144419-b57c8f34"
+}

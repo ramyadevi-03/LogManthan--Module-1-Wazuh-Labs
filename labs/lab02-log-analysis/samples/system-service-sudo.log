@@ -1,0 +1,1 @@
+Dec 04 13:16:02 lab02-reference sudo[1205]: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart ssh

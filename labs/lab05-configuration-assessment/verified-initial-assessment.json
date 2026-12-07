@@ -1,0 +1,1425 @@
+﻿{
+    "agent_id":  "001",
+    "capture_kind":  "verified_wazuh_sca_api_results",
+    "captured_at":  "2026-12-05T13:37:03.522872+00:00",
+    "check_counts":  {
+                         "failed":  8,
+                         "not_applicable":  0,
+                         "passed":  2,
+                         "total":  10
+                     },
+    "checks":  [
+                   {
+                       "condition":  "all",
+                       "description":  "The isolated SSH configuration must explicitly disable password authentication.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/ssh/sshd_config",
+                       "id":  105501,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "Disabling password-based login reduces password guessing exposure when key-based access is used.",
+                       "reason":  "",
+                       "remediation":  "Set PasswordAuthentication no in the Lab 5 training sshd_config fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$ssh_config -\u003e r:^PasswordAuthentication\\s+no$",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training SSH: password authentication disabled"
+                   },
+                   {
+                       "condition":  "all",
+                       "description":  "The isolated SSH configuration must explicitly disable direct root login.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/ssh/sshd_config",
+                       "id":  105502,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "A named administrator account provides clearer accountability than direct root access.",
+                       "reason":  "",
+                       "remediation":  "Set PermitRootLogin no in the Lab 5 training sshd_config fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$ssh_config -\u003e r:^PermitRootLogin\\s+no$",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training SSH: root login disabled"
+                   },
+                   {
+                       "condition":  "all",
+                       "description":  "The sample password policy must require a minimum length of 14 characters.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf",
+                       "id":  105503,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "Longer passwords or passphrases increase resistance to guessing.",
+                       "reason":  "",
+                       "remediation":  "Set MIN_PASSWORD_LENGTH=14 or higher in the Lab 5 training password-policy.conf fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$password_policy -\u003e n:^MIN_PASSWORD_LENGTH=(\\d+)$ compare \u003e= 14",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training password policy: minimum length is at least 14"
+                   },
+                   {
+                       "condition":  "all",
+                       "description":  "The sample password policy must enable complexity checks.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf",
+                       "id":  105504,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "A password policy should reject weak, predictable credentials.",
+                       "reason":  "",
+                       "remediation":  "Set PASSWORD_COMPLEXITY=enabled in the Lab 5 training password-policy.conf fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$password_policy -\u003e r:^PASSWORD_COMPLEXITY=enabled$",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training password policy: complexity enabled"
+                   },
+                   {
+                       "condition":  "none",
+                       "description":  "The sample application configuration must not enable debug mode.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/application/app.conf",
+                       "id":  105505,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "Debug mode can expose diagnostic information and should not be enabled in the production-like training configuration.",
+                       "reason":  "",
+                       "remediation":  "Set DEBUG_MODE=false in the Lab 5 training app.conf fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$app_config -\u003e r:^DEBUG_MODE=true$",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training application: debug mode disabled"
+                   },
+                   {
+                       "condition":  "any",
+                       "description":  "Application logging must target either a file or syslog.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/application/app.conf",
+                       "id":  105506,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "A usable log destination supports monitoring and incident investigation.",
+                       "reason":  "",
+                       "remediation":  "Set LOG_DESTINATION=file or LOG_DESTINATION=syslog in the Lab 5 training app.conf fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$app_config -\u003e r:^LOG_DESTINATION=file$",
+                                         "type":  "file"
+                                     },
+                                     {
+                                         "rule":  "f:$app_config -\u003e r:^LOG_DESTINATION=syslog$",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training application: logging has an approved destination"
+                   },
+                   {
+                       "condition":  "all",
+                       "description":  "The sample web configuration must enable HTTPS redirects and HSTS.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/application/app.conf",
+                       "id":  105507,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "Transport enforcement helps protect application traffic in the training scenario.",
+                       "reason":  "",
+                       "remediation":  "Set FORCE_HTTPS=true and HSTS=true in the Lab 5 training app.conf fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$app_config -\u003e r:^FORCE_HTTPS=true$",
+                                         "type":  "file"
+                                     },
+                                     {
+                                         "rule":  "f:$app_config -\u003e r:^HSTS=true$",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training web application: HTTPS and HSTS enforced"
+                   },
+                   {
+                       "condition":  "all",
+                       "description":  "The sample account configuration must disable its default account.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/accounts/default-account.conf",
+                       "id":  105508,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "Unused default accounts can provide predictable access paths.",
+                       "reason":  "",
+                       "remediation":  "Set DEFAULT_ACCOUNT_ENABLED=false in the Lab 5 training default-account.conf fixture.",
+                       "result":  "failed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$account_config -\u003e r:^DEFAULT_ACCOUNT_ENABLED=false$",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training account: default account disabled"
+                   },
+                   {
+                       "condition":  "all",
+                       "description":  "The dedicated training security configuration file must exist.",
+                       "file":  "/opt/logmanthan-labs/lab05/live/security/required.conf",
+                       "id":  105509,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "A known configuration location makes the sample control explicit and auditable.",
+                       "reason":  "",
+                       "remediation":  "Restore the Lab 5 training fixture security/required.conf.",
+                       "result":  "passed",
+                       "rules":  [
+                                     {
+                                         "rule":  "f:$required_config",
+                                         "type":  "file"
+                                     }
+                                 ],
+                       "title":  "Training security: required configuration file exists"
+                   },
+                   {
+                       "condition":  "all",
+                       "description":  "The dedicated training security configuration directory must exist.",
+                       "directory":  "/opt/logmanthan-labs/lab05/live/security",
+                       "id":  105510,
+                       "policy_id":  "logmanthan_lab05_sca_v1",
+                       "rationale":  "Separating security configuration improves organization and review.",
+                       "reason":  "",
+                       "remediation":  "Restore the Lab 5 training security directory.",
+                       "result":  "passed",
+                       "rules":  [
+                                     {
+                                         "rule":  "d:$security_directory",
+                                         "type":  "directory"
+                                     }
+                                 ],
+                       "title":  "Training security: dedicated security directory exists"
+                   }
+               ],
+    "checks_api_response":  {
+                                "data":  {
+                                             "affected_items":  [
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The isolated SSH configuration must explicitly disable password authentication.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/ssh/sshd_config",
+                                                                        "id":  105501,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "Disabling password-based login reduces password guessing exposure when key-based access is used.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set PasswordAuthentication no in the Lab 5 training sshd_config fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$ssh_config -\u003e r:^PasswordAuthentication\\s+no$",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training SSH: password authentication disabled"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The isolated SSH configuration must explicitly disable direct root login.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/ssh/sshd_config",
+                                                                        "id":  105502,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "A named administrator account provides clearer accountability than direct root access.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set PermitRootLogin no in the Lab 5 training sshd_config fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$ssh_config -\u003e r:^PermitRootLogin\\s+no$",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training SSH: root login disabled"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The sample password policy must require a minimum length of 14 characters.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf",
+                                                                        "id":  105503,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "Longer passwords or passphrases increase resistance to guessing.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set MIN_PASSWORD_LENGTH=14 or higher in the Lab 5 training password-policy.conf fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$password_policy -\u003e n:^MIN_PASSWORD_LENGTH=(\\d+)$ compare \u003e= 14",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training password policy: minimum length is at least 14"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The sample password policy must enable complexity checks.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf",
+                                                                        "id":  105504,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "A password policy should reject weak, predictable credentials.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set PASSWORD_COMPLEXITY=enabled in the Lab 5 training password-policy.conf fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$password_policy -\u003e r:^PASSWORD_COMPLEXITY=enabled$",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training password policy: complexity enabled"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "none",
+                                                                        "description":  "The sample application configuration must not enable debug mode.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/application/app.conf",
+                                                                        "id":  105505,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "Debug mode can expose diagnostic information and should not be enabled in the production-like training configuration.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set DEBUG_MODE=false in the Lab 5 training app.conf fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$app_config -\u003e r:^DEBUG_MODE=true$",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training application: debug mode disabled"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "any",
+                                                                        "description":  "Application logging must target either a file or syslog.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/application/app.conf",
+                                                                        "id":  105506,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "A usable log destination supports monitoring and incident investigation.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set LOG_DESTINATION=file or LOG_DESTINATION=syslog in the Lab 5 training app.conf fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$app_config -\u003e r:^LOG_DESTINATION=file$",
+                                                                                          "type":  "file"
+                                                                                      },
+                                                                                      {
+                                                                                          "rule":  "f:$app_config -\u003e r:^LOG_DESTINATION=syslog$",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training application: logging has an approved destination"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The sample web configuration must enable HTTPS redirects and HSTS.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/application/app.conf",
+                                                                        "id":  105507,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "Transport enforcement helps protect application traffic in the training scenario.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set FORCE_HTTPS=true and HSTS=true in the Lab 5 training app.conf fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$app_config -\u003e r:^FORCE_HTTPS=true$",
+                                                                                          "type":  "file"
+                                                                                      },
+                                                                                      {
+                                                                                          "rule":  "f:$app_config -\u003e r:^HSTS=true$",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training web application: HTTPS and HSTS enforced"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The sample account configuration must disable its default account.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/accounts/default-account.conf",
+                                                                        "id":  105508,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "Unused default accounts can provide predictable access paths.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Set DEFAULT_ACCOUNT_ENABLED=false in the Lab 5 training default-account.conf fixture.",
+                                                                        "result":  "failed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$account_config -\u003e r:^DEFAULT_ACCOUNT_ENABLED=false$",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training account: default account disabled"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The dedicated training security configuration file must exist.",
+                                                                        "file":  "/opt/logmanthan-labs/lab05/live/security/required.conf",
+                                                                        "id":  105509,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "A known configuration location makes the sample control explicit and auditable.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Restore the Lab 5 training fixture security/required.conf.",
+                                                                        "result":  "passed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "f:$required_config",
+                                                                                          "type":  "file"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training security: required configuration file exists"
+                                                                    },
+                                                                    {
+                                                                        "condition":  "all",
+                                                                        "description":  "The dedicated training security configuration directory must exist.",
+                                                                        "directory":  "/opt/logmanthan-labs/lab05/live/security",
+                                                                        "id":  105510,
+                                                                        "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                        "rationale":  "Separating security configuration improves organization and review.",
+                                                                        "reason":  "",
+                                                                        "remediation":  "Restore the Lab 5 training security directory.",
+                                                                        "result":  "passed",
+                                                                        "rules":  [
+                                                                                      {
+                                                                                          "rule":  "d:$security_directory",
+                                                                                          "type":  "directory"
+                                                                                      }
+                                                                                  ],
+                                                                        "title":  "Training security: dedicated security directory exists"
+                                                                    }
+                                                                ],
+                                             "failed_items":  [
+
+                                                              ],
+                                             "total_affected_items":  10,
+                                             "total_failed_items":  0
+                                         },
+                                "error":  0,
+                                "message":  "All selected SCA/policy information was returned"
+                            },
+    "expected_state":  "initial",
+    "indexed_alert_count":  8,
+    "indexed_sca_alerts":  [
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.734Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "The isolated SSH configuration must explicitly disable password authentication.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/ssh/sshd_config"
+                                                                                   ],
+                                                                          "id":  "105501",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "Disabling password-based login reduces password guessing exposure when key-based access is used.",
+                                                                          "remediation":  "Set PasswordAuthentication no in the Lab 5 training sshd_config fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training SSH: password authentication disabled"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.766108",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training SSH: password authentication disabled: Status changed from passed to failed",
+                                                "firedtimes":  1,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.734+0000"
+                               },
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.741Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "The isolated SSH configuration must explicitly disable direct root login.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/ssh/sshd_config"
+                                                                                   ],
+                                                                          "id":  "105502",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "A named administrator account provides clearer accountability than direct root access.",
+                                                                          "remediation":  "Set PermitRootLogin no in the Lab 5 training sshd_config fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training SSH: root login disabled"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.767725",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training SSH: root login disabled: Status changed from passed to failed",
+                                                "firedtimes":  2,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.741+0000"
+                               },
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.750Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "The sample password policy must require a minimum length of 14 characters.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf"
+                                                                                   ],
+                                                                          "id":  "105503",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "Longer passwords or passphrases increase resistance to guessing.",
+                                                                          "remediation":  "Set MIN_PASSWORD_LENGTH=14 or higher in the Lab 5 training password-policy.conf fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training password policy: minimum length is at least 14"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.769250",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training password policy: minimum length is at least 14: Status changed from passed to failed",
+                                                "firedtimes":  3,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.750+0000"
+                               },
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.761Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "The sample password policy must enable complexity checks.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf"
+                                                                                   ],
+                                                                          "id":  "105504",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "A password policy should reject weak, predictable credentials.",
+                                                                          "remediation":  "Set PASSWORD_COMPLEXITY=enabled in the Lab 5 training password-policy.conf fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training password policy: complexity enabled"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.770889",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training password policy: complexity enabled: Status changed from passed to failed",
+                                                "firedtimes":  4,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.761+0000"
+                               },
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.774Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "The sample application configuration must not enable debug mode.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/application/app.conf"
+                                                                                   ],
+                                                                          "id":  "105505",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "Debug mode can expose diagnostic information and should not be enabled in the production-like training configuration.",
+                                                                          "remediation":  "Set DEBUG_MODE=false in the Lab 5 training app.conf fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training application: debug mode disabled"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.772434",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training application: debug mode disabled: Status changed from passed to failed",
+                                                "firedtimes":  5,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.774+0000"
+                               },
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.787Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "Application logging must target either a file or syslog.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/application/app.conf"
+                                                                                   ],
+                                                                          "id":  "105506",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "A usable log destination supports monitoring and incident investigation.",
+                                                                          "remediation":  "Set LOG_DESTINATION=file or LOG_DESTINATION=syslog in the Lab 5 training app.conf fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training application: logging has an approved destination"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.774022",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training application: logging has an approved destination: Status changed from passed to failed",
+                                                "firedtimes":  6,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.787+0000"
+                               },
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.794Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "The sample web configuration must enable HTTPS redirects and HSTS.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/application/app.conf"
+                                                                                   ],
+                                                                          "id":  "105507",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "Transport enforcement helps protect application traffic in the training scenario.",
+                                                                          "remediation":  "Set FORCE_HTTPS=true and HSTS=true in the Lab 5 training app.conf fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training web application: HTTPS and HSTS enforced"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.775662",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training web application: HTTPS and HSTS enforced: Status changed from passed to failed",
+                                                "firedtimes":  7,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.794+0000"
+                               },
+                               {
+                                   "@timestamp":  "2026-12-05T13:36:54.799Z",
+                                   "agent":  {
+                                                 "id":  "001",
+                                                 "name":  "lab-linux-agent"
+                                             },
+                                   "data":  {
+                                                "sca":  {
+                                                            "check":  {
+                                                                          "description":  "The sample account configuration must disable its default account.",
+                                                                          "file":  [
+                                                                                       "/opt/logmanthan-labs/lab05/live/accounts/default-account.conf"
+                                                                                   ],
+                                                                          "id":  "105508",
+                                                                          "previous_result":  "passed",
+                                                                          "rationale":  "Unused default accounts can provide predictable access paths.",
+                                                                          "remediation":  "Set DEFAULT_ACCOUNT_ENABLED=false in the Lab 5 training default-account.conf fixture.",
+                                                                          "result":  "failed",
+                                                                          "title":  "Training account: default account disabled"
+                                                                      },
+                                                            "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                            "scan_id":  "132738330",
+                                                            "type":  "check"
+                                                        }
+                                            },
+                                   "decoder":  {
+                                                   "name":  "sca"
+                                               },
+                                   "id":  "1796477814.777267",
+                                   "input":  {
+                                                 "type":  "log"
+                                             },
+                                   "location":  "sca",
+                                   "manager":  {
+                                                   "name":  "wazuh.manager"
+                                               },
+                                   "rule":  {
+                                                "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training account: default account disabled: Status changed from passed to failed",
+                                                "firedtimes":  8,
+                                                "gdpr":  [
+                                                             "IV_35.7.d"
+                                                         ],
+                                                "groups":  [
+                                                               "sca"
+                                                           ],
+                                                "id":  "19011",
+                                                "level":  9,
+                                                "mail":  true,
+                                                "nist_800_53":  [
+                                                                    "CM.1"
+                                                                ],
+                                                "pci_dss":  [
+                                                                "2.2"
+                                                            ],
+                                                "tsc":  [
+                                                            "CC7.1",
+                                                            "CC7.2"
+                                                        ]
+                                            },
+                                   "timestamp":  "2026-12-05T13:36:54.799+0000"
+                               }
+                           ],
+    "manager_alert_diagnostics":  {
+                                      "lines_read":  238,
+                                      "matching_location":  226,
+                                      "matching_policy":  40,
+                                      "timestamps_parsed":  238,
+                                      "within_scan_window":  8
+                                  },
+    "manager_alerts":  [
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "The isolated SSH configuration must explicitly disable password authentication.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/ssh/sshd_config"
+                                                                               ],
+                                                                      "id":  "105501",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "Disabling password-based login reduces password guessing exposure when key-based access is used.",
+                                                                      "remediation":  "Set PasswordAuthentication no in the Lab 5 training sshd_config fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training SSH: password authentication disabled"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.766108",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training SSH: password authentication disabled: Status changed from passed to failed",
+                                            "firedtimes":  1,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.734+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "The isolated SSH configuration must explicitly disable direct root login.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/ssh/sshd_config"
+                                                                               ],
+                                                                      "id":  "105502",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "A named administrator account provides clearer accountability than direct root access.",
+                                                                      "remediation":  "Set PermitRootLogin no in the Lab 5 training sshd_config fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training SSH: root login disabled"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.767725",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training SSH: root login disabled: Status changed from passed to failed",
+                                            "firedtimes":  2,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.741+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "The sample password policy must require a minimum length of 14 characters.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf"
+                                                                               ],
+                                                                      "id":  "105503",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "Longer passwords or passphrases increase resistance to guessing.",
+                                                                      "remediation":  "Set MIN_PASSWORD_LENGTH=14 or higher in the Lab 5 training password-policy.conf fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training password policy: minimum length is at least 14"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.769250",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training password policy: minimum length is at least 14: Status changed from passed to failed",
+                                            "firedtimes":  3,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.750+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "The sample password policy must enable complexity checks.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/auth/password-policy.conf"
+                                                                               ],
+                                                                      "id":  "105504",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "A password policy should reject weak, predictable credentials.",
+                                                                      "remediation":  "Set PASSWORD_COMPLEXITY=enabled in the Lab 5 training password-policy.conf fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training password policy: complexity enabled"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.770889",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training password policy: complexity enabled: Status changed from passed to failed",
+                                            "firedtimes":  4,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.761+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "The sample application configuration must not enable debug mode.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/application/app.conf"
+                                                                               ],
+                                                                      "id":  "105505",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "Debug mode can expose diagnostic information and should not be enabled in the production-like training configuration.",
+                                                                      "remediation":  "Set DEBUG_MODE=false in the Lab 5 training app.conf fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training application: debug mode disabled"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.772434",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training application: debug mode disabled: Status changed from passed to failed",
+                                            "firedtimes":  5,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.774+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "Application logging must target either a file or syslog.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/application/app.conf"
+                                                                               ],
+                                                                      "id":  "105506",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "A usable log destination supports monitoring and incident investigation.",
+                                                                      "remediation":  "Set LOG_DESTINATION=file or LOG_DESTINATION=syslog in the Lab 5 training app.conf fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training application: logging has an approved destination"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.774022",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training application: logging has an approved destination: Status changed from passed to failed",
+                                            "firedtimes":  6,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.787+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "The sample web configuration must enable HTTPS redirects and HSTS.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/application/app.conf"
+                                                                               ],
+                                                                      "id":  "105507",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "Transport enforcement helps protect application traffic in the training scenario.",
+                                                                      "remediation":  "Set FORCE_HTTPS=true and HSTS=true in the Lab 5 training app.conf fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training web application: HTTPS and HSTS enforced"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.775662",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training web application: HTTPS and HSTS enforced: Status changed from passed to failed",
+                                            "firedtimes":  7,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.794+0000"
+                           },
+                           {
+                               "agent":  {
+                                             "id":  "001",
+                                             "name":  "lab-linux-agent"
+                                         },
+                               "data":  {
+                                            "sca":  {
+                                                        "check":  {
+                                                                      "description":  "The sample account configuration must disable its default account.",
+                                                                      "file":  [
+                                                                                   "/opt/logmanthan-labs/lab05/live/accounts/default-account.conf"
+                                                                               ],
+                                                                      "id":  "105508",
+                                                                      "previous_result":  "passed",
+                                                                      "rationale":  "Unused default accounts can provide predictable access paths.",
+                                                                      "remediation":  "Set DEFAULT_ACCOUNT_ENABLED=false in the Lab 5 training default-account.conf fixture.",
+                                                                      "result":  "failed",
+                                                                      "title":  "Training account: default account disabled"
+                                                                  },
+                                                        "policy":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                        "scan_id":  "132738330",
+                                                        "type":  "check"
+                                                    }
+                                        },
+                               "decoder":  {
+                                               "name":  "sca"
+                                           },
+                               "id":  "1796477814.777267",
+                               "location":  "sca",
+                               "manager":  {
+                                               "name":  "wazuh.manager"
+                                           },
+                               "rule":  {
+                                            "description":  "LogManthan Lab 5 Controlled Configuration Assessment: Training account: default account disabled: Status changed from passed to failed",
+                                            "firedtimes":  8,
+                                            "gdpr":  [
+                                                         "IV_35.7.d"
+                                                     ],
+                                            "groups":  [
+                                                           "sca"
+                                                       ],
+                                            "id":  "19011",
+                                            "level":  9,
+                                            "mail":  true,
+                                            "nist_800_53":  [
+                                                                "CM.1"
+                                                            ],
+                                            "pci_dss":  [
+                                                            "2.2"
+                                                        ],
+                                            "tsc":  [
+                                                        "CC7.1",
+                                                        "CC7.2"
+                                                    ]
+                                        },
+                               "timestamp":  "2026-12-05T13:36:54.799+0000"
+                           }
+                       ],
+    "phase":  "initial",
+    "policy_id":  "logmanthan_lab05_sca_v1",
+    "policy_name":  "LogManthan Lab 5 Controlled Configuration Assessment",
+    "provenance":  "Actual Wazuh API response and Indexer SCA alerts from the reference agent.",
+    "schema_version":  "1.0",
+    "score_validation":  {
+                             "api_reported_score":  20,
+                             "computed_passed_over_total_percent":  20.0,
+                             "matches":  true
+                         },
+    "summary":  {
+                    "description":  "Training-only checks for isolated configuration fixtures. This policy does not assess host security.",
+                    "end_scan":  "2026-12-05T13:36:49+00:00",
+                    "fail":  8,
+                    "hash_file":  "38957bc4f2099a5f9ec87e0e51dd721db0b3e54b7856ecc75a14feb50e7e3a53",
+                    "invalid":  0,
+                    "name":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                    "pass":  2,
+                    "policy_id":  "logmanthan_lab05_sca_v1",
+                    "references":  "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html",
+                    "score":  20,
+                    "start_scan":  "2026-12-05T13:36:49+00:00",
+                    "total_checks":  10
+                },
+    "summary_api_response":  {
+                                 "data":  {
+                                              "affected_items":  [
+                                                                     {
+                                                                         "description":  "Training-only checks for isolated configuration fixtures. This policy does not assess host security.",
+                                                                         "end_scan":  "2026-12-05T13:36:49+00:00",
+                                                                         "fail":  8,
+                                                                         "hash_file":  "38957bc4f2099a5f9ec87e0e51dd721db0b3e54b7856ecc75a14feb50e7e3a53",
+                                                                         "invalid":  0,
+                                                                         "name":  "LogManthan Lab 5 Controlled Configuration Assessment",
+                                                                         "pass":  2,
+                                                                         "policy_id":  "logmanthan_lab05_sca_v1",
+                                                                         "references":  "https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/creating-custom-policies.html",
+                                                                         "score":  20,
+                                                                         "start_scan":  "2026-12-05T13:36:49+00:00",
+                                                                         "total_checks":  10
+                                                                     },
+                                                                     {
+                                                                         "description":  "This document provides prescriptive guidance for establishing a secure configuration posture for Amazon Linux 2023 systems running on x86 and x64 platforms. This document was tested against Amazon Linux 2023.",
+                                                                         "end_scan":  "2026-12-05T13:36:46+00:00",
+                                                                         "fail":  46,
+                                                                         "hash_file":  "e0f6ad8f3a89b565e202847d8de6aa1c7f43894bc57ba23d583ea505617969e7",
+                                                                         "invalid":  88,
+                                                                         "name":  "CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.",
+                                                                         "pass":  49,
+                                                                         "policy_id":  "cis_amazon_linux_2023",
+                                                                         "references":  "https://www.cisecurity.org/cis-benchmarks/",
+                                                                         "score":  51,
+                                                                         "start_scan":  "2026-12-05T13:36:46+00:00",
+                                                                         "total_checks":  183
+                                                                     }
+                                                                 ],
+                                              "failed_items":  [
+
+                                                               ],
+                                              "total_affected_items":  2,
+                                              "total_failed_items":  0
+                                          },
+                                 "error":  0,
+                                 "message":  "All selected SCA information was returned"
+                             },
+    "wazuh_version":  "4.14.11"
+}

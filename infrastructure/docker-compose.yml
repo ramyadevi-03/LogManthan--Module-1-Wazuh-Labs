@@ -1,0 +1,259 @@
+services:
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.14.11
+    hostname: wazuh.manager
+    restart: unless-stopped
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 655360
+        hard: 655360
+    ports:
+      - "127.0.0.1:1514:1514"
+      - "127.0.0.1:1515:1515"
+      - "127.0.0.1:514:514/udp"
+      - "127.0.0.1:55000:55000"
+    environment:
+      INDEXER_URL: https://wazuh.indexer:9200
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${WAZUH_INDEXER_PASSWORD:?Set WAZUH_INDEXER_PASSWORD in .env}
+      FILEBEAT_SSL_VERIFICATION_MODE: full
+      SSL_CERTIFICATE_AUTHORITIES: /etc/ssl/root-ca.pem
+      SSL_CERTIFICATE: /etc/ssl/filebeat.pem
+      SSL_KEY: /etc/ssl/filebeat.key
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${WAZUH_API_PASSWORD:?Set WAZUH_API_PASSWORD in .env}
+    volumes:
+      - wazuh_api_configuration:/var/ossec/api/configuration
+      - wazuh_etc:/var/ossec/etc
+      - wazuh_logs:/var/ossec/logs
+      - wazuh_queue:/var/ossec/queue
+      - wazuh_var_multigroups:/var/ossec/var/multigroups
+      - wazuh_integrations:/var/ossec/integrations
+      - wazuh_active_response:/var/ossec/active-response/bin
+      - wazuh_agentless:/var/ossec/agentless
+      - wazuh_wodles:/var/ossec/wodles
+      - filebeat_etc:/etc/filebeat
+      - filebeat_var:/var/lib/filebeat
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/root-ca-manager.pem:/etc/ssl/root-ca.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.manager.pem:/etc/ssl/filebeat.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key:ro
+      - ./wazuh-manager/config/wazuh_manager.conf:/wazuh-config-mount/etc/ossec.conf:ro
+      - ../labs/lab02-log-analysis/custom_decoder.xml:/var/ossec/etc/decoders/110_lab02_custom_decoder.xml:ro
+      - ../labs/lab02-log-analysis/custom_rule.xml:/var/ossec/etc/rules/110_lab02_custom_rule.xml:ro
+      - ../labs/lab03-rules-and-decoders/custom_rules.xml:/var/ossec/etc/rules/120_lab03_rules.xml:ro
+      - ../scripts:/lab-scripts:ro
+      - ../labs/lab02-log-analysis:/lab02:ro
+      - ../labs/lab03-rules-and-decoders:/lab03:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -kfsS -u \"$$API_USERNAME:$$API_PASSWORD\" -X POST https://127.0.0.1:55000/security/user/authenticate >/dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    depends_on:
+      wazuh.indexer:
+        condition: service_healthy
+
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:4.14.11
+    hostname: wazuh.indexer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9200:9200"
+    environment:
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.key:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer/wazuh.indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml:ro
+      - ./wazuh-manager/config/wazuh_indexer/internal_users.runtime.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "status=$$(curl -ksS -o /dev/null -w '%{http_code}' https://127.0.0.1:9200/); [ \"$$status\" = 200 ] || [ \"$$status\" = 401 ]"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 90s
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:4.14.11
+    hostname: wazuh.dashboard
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9443:5601"
+    environment:
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${WAZUH_INDEXER_PASSWORD:?Set WAZUH_INDEXER_PASSWORD in .env}
+      WAZUH_API_URL: https://wazuh.manager
+      DASHBOARD_USERNAME: kibanaserver
+      DASHBOARD_PASSWORD: ${WAZUH_DASHBOARD_PASSWORD:?Set WAZUH_DASHBOARD_PASSWORD in .env}
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${WAZUH_API_PASSWORD:?Set WAZUH_API_PASSWORD in .env}
+    volumes:
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem:ro
+      - ./wazuh-manager/config/wazuh_indexer_ssl_certs/root-ca.pem:/usr/share/wazuh-dashboard/certs/root-ca.pem:ro
+      - ./wazuh-manager/config/wazuh_dashboard/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml:ro
+      - ./wazuh-manager/config/wazuh_dashboard/wazuh.runtime.yml:/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/data/wazuh/config
+      - wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
+    healthcheck:
+      test: ["CMD-SHELL", "curl -kfsS -u \"admin:$$INDEXER_PASSWORD\" https://127.0.0.1:5601/api/status >/dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 15
+      start_period: 90s
+    depends_on:
+      wazuh.manager:
+        condition: service_healthy
+
+  wazuh.agent:
+    image: wazuh/wazuh-agent:4.14.11
+    hostname: lab-linux-agent
+    restart: unless-stopped
+    environment:
+      WAZUH_MANAGER_SERVER: wazuh.manager
+      WAZUH_AGENT_NAME: lab-linux-agent
+      WAZUH_AGENT_GROUP: default
+    volumes:
+      - lab-agent-logs:/var/log/lab
+      - lab-agent-config:/var/ossec/etc
+      - lab04-files:/opt/logmanthan-labs/lab04/monitored
+      - lab05-data:/opt/logmanthan-labs/lab05/live
+      - ../labs/lab05-configuration-assessment/policy/lab05_training.yml:/opt/logmanthan-labs/lab05/policy/lab05_training.yml:ro
+      - ../labs/lab05-configuration-assessment/fixtures:/opt/logmanthan-labs/lab05/fixtures:ro
+      - ../scripts/lab04_file_ops.py:/lab04-file-ops.py:ro
+      - ../scripts/lab05_ops.py:/lab05-ops.py:ro
+      - ./agents/ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/var/ossec/bin/wazuh-control status | grep -q 'wazuh-agentd is running'"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+    depends_on:
+      wazuh.manager:
+        condition: service_healthy
+
+  lab06-vulnerable-endpoint:
+    image: wazuh/wazuh-agent:4.14.11
+    profiles: ["lab06"]
+    hostname: lab06-vulnerable-endpoint
+    restart: unless-stopped
+    environment:
+      WAZUH_MANAGER_SERVER: wazuh.manager
+      WAZUH_AGENT_NAME: lab06-vulnerable-endpoint
+      WAZUH_AGENT_GROUP: default
+    volumes:
+      - lab06-data:/opt/logmanthan-labs/lab06
+      - lab06-agent-config:/var/ossec/etc
+      - ../scripts/lab06_ops.py:/lab06-ops.py:ro
+      - ./agents/lab06-ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/var/ossec/bin/wazuh-control status | grep -q 'wazuh-agentd is running'"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+    depends_on:
+      wazuh.manager:
+        condition: service_healthy
+
+  event-generator:
+    image: python:3.12.12-alpine3.22
+    profiles: ["tools"]
+    volumes:
+      - lab-agent-logs:/var/log/lab
+    command:
+      - python
+      - -c
+      - "from datetime import datetime, timezone; from pathlib import Path; p=Path('/var/log/lab/auth.log'); p.parent.mkdir(parents=True, exist_ok=True); p.open('a').write(datetime.now(timezone.utc).strftime('%b %d %H:%M:%S') + ' lab-linux-agent sshd[4242]: Failed password for invalid user labuser from 192.0.2.44 port 42424 ssh2\\n')"
+
+  lab-provisioner:
+    build:
+      context: ..
+      dockerfile: infrastructure/tools/Dockerfile
+    image: logmanthan-wazuh-labs-tools:1.0.0
+    profiles: ["tools"]
+    user: "${LABS_UID:-1000}:${LABS_GID:-1000}"
+    working_dir: /app
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - ../datasets/cohorts:/student-data
+      - ../answer_key_generator/keys/cohorts:/instructor-keys
+    entrypoint: ["python", "-m", "scenario_generator.cohort"]
+
+  lab-grader:
+    image: logmanthan-wazuh-labs-tools:1.0.0
+    profiles: ["tools"]
+    user: "${LABS_UID:-1000}:${LABS_GID:-1000}"
+    working_dir: /app
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - ../answer_key_generator/keys:/app/answer_key_generator/keys:ro
+      - ../grading/reports:/grading/reports
+    entrypoint: ["python", "-m", "grading.grade"]
+
+  lab-validator:
+    image: logmanthan-wazuh-labs-tools:1.0.0
+    profiles: ["tools"]
+    user: "${LABS_UID:-1000}:${LABS_GID:-1000}"
+    working_dir: /app
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    entrypoint: ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
+
+volumes:
+  wazuh_api_configuration:
+  wazuh_etc:
+  wazuh_logs:
+  wazuh_queue:
+  wazuh_var_multigroups:
+  wazuh_integrations:
+  wazuh_active_response:
+  wazuh_agentless:
+  wazuh_wodles:
+  filebeat_etc:
+  filebeat_var:
+  wazuh-indexer-data:
+  wazuh-dashboard-config:
+  wazuh-dashboard-custom:
+  lab-agent-logs:
+  lab-agent-config:
+  lab04-files:
+  lab05-data:
+  lab06-data:
+  lab06-agent-config:
