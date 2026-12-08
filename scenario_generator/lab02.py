@@ -12,7 +12,7 @@ from typing import Any
 
 LAB_ID = "lab02"
 LOG_SOURCE = "/var/log/lab/lab02/events.log"
-REFERENCE_OUTPUTS = "labs/lab02-log-analysis/verified-decoding-outputs.json"
+REFERENCE_OUTPUTS = "02-Log-Analysis-and-Decoders/validation/verified-decoding-outputs.json"
 
 
 def _event_ip(seed: int, sequence_index: int, sample_index: int) -> str:

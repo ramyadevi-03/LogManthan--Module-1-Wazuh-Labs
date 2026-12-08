@@ -27,7 +27,7 @@ class Lab04Tests(unittest.TestCase):
         self.assertTrue(provenance["generated_from_verified_wazuh_reference"])
         self.assertEqual(
             provenance["reference_capture"]["reference_file"],
-            "labs/lab04-file-integrity-monitoring/verified-fim-alerts.json",
+            "04-File-Integrity-Monitoring/validation/verified-fim-alerts.json",
         )
         self.assertEqual(provenance["reference_capture"]["wazuh_version"], "4.14.11")
 

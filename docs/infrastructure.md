@@ -19,7 +19,7 @@ This repo's Compose file is a local adaptation, not a byte-for-byte upstream sta
 
 The host requires Docker Desktop with the Linux/WSL 2 backend, Docker Compose v2, PowerShell, and Python 3.10+ for offline dataset generation and tests. The training code uses only Python's standard library. The certificate utility and image pulls require network access to the configured registry on first use; no image build context or local host path is baked into the images. Compose file mounts and secrets are relative to the repository; generated certificates and runtime credential files remain local and are excluded from Git.
 
-Lab 2 adds no images or third-party Python packages. Its custom decoder/rule are read-only bind mounts from `../labs/lab02-log-analysis/` relative to the Compose file, its reference-agent input is a separate file under `/var/log/lab/lab02/`, and its capture/indexer-check utilities are mounted read-only into the manager. The student generator and grader use only Python standard-library modules. Paths are repository-relative; there are no developer-machine absolute paths in the deployment.
+Lab 2 adds no images or third-party Python packages. Its custom decoder/rule are read-only bind mounts from `../02-Log-Analysis-and-Decoders/config/` relative to the Compose file, its reference-agent input is a separate file under `/var/log/lab/lab02/`, and its capture/indexer-check utilities are mounted read-only into the manager. The student generator and grader use only Python standard-library modules. Paths are repository-relative; there are no developer-machine absolute paths in the deployment.
 
 ## Prerequisites and validation status
 
@@ -56,7 +56,7 @@ Run PowerShell scripts from the repo root:
 .\scripts\initialize-secrets.ps1
 .\scripts\start.ps1
 .\scripts\health.ps1
-.\scripts\generate-lab-event.ps1
+.\01-Agent-Monitoring-and-Log-Collection\scripts\generate-lab-event.ps1
 .\scripts\stop.ps1
 ```
 
@@ -88,7 +88,7 @@ This was captured in the Manager's `alerts.json` and queried from `wazuh-alerts-
 
 ## Lab 2 runtime and validation
 
-The Lab 2 decoder and companion rule are mounted from `labs/lab02-log-analysis/custom_decoder.xml` and `custom_rule.xml` into the manager's local decoder/rule directories. Manager ruleset configuration explicitly includes those directories. The manager reads the custom sample fixture read-only; the reference agent writes actual controlled events only to `/var/log/lab/lab02/events.log`, separate from Lab 1's auth log. `scripts\validate-lab02.ps1` runs Wazuh's native `wazuh-logtest` over all seven fixture cases, and `-RequireIndexedAlert` additionally verifies actual indexed custom-decoder output.
+The Lab 2 decoder and companion rule are mounted from `02-Log-Analysis-and-Decoders/config/custom_decoder.xml` and `custom_rule.xml` into the manager's local decoder/rule directories. Manager ruleset configuration explicitly includes those directories. The manager reads the custom sample fixture read-only; the reference agent writes actual controlled events only to `/var/log/lab/lab02/events.log`, separate from Lab 1's auth log. `02-Log-Analysis-and-Decoders\scripts\validate-lab02.ps1` runs Wazuh's native `wazuh-logtest` over all seven fixture cases, and `-RequireIndexedAlert` additionally verifies actual indexed custom-decoder output.
 
 Live validation confirmed SSH `sshd` rule `5710`/level `5`; sudo rule `5403`/level `4`; systemd decoder/rule `40700`/level `0` with no alert; Apache `web-accesslog` rule `31101`/level `5`; and the custom decoder `lm_lab02_custom_app_fields` with rule `100210`/level `3`. The real agent record from `/var/log/lab/lab02/events.log` was indexed with `srcuser=labuser`, `srcip=10.12.4.26`, `app=ledger`, `action=login`, and `status=failed`. The malformed custom line matched only the parent decoder; the wrong program had no decoder and did not generate an alert.
 

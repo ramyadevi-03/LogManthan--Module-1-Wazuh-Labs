@@ -15,7 +15,7 @@ from typing import Any
 
 LAB_ID = "lab04"
 MONITORED_PATH = "/opt/logmanthan-labs/lab04/monitored"
-REFERENCE_FILE = "labs/lab04-file-integrity-monitoring/verified-fim-alerts.json"
+REFERENCE_FILE = "04-File-Integrity-Monitoring/validation/verified-fim-alerts.json"
 _REFERENCE_PATH = Path(__file__).resolve().parents[1] / REFERENCE_FILE
 _SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")
 _OPERATIONS = {

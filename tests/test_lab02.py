@@ -24,7 +24,7 @@ class Lab02Tests(unittest.TestCase):
         self.assertTrue(provenance["expected_outputs_are_synthetic"])
         self.assertEqual(
             provenance["reference_outputs"],
-            "labs/lab02-log-analysis/verified-decoding-outputs.json",
+            "02-Log-Analysis-and-Decoders/validation/verified-decoding-outputs.json",
         )
         malformed = next(item for item in self.scenario["samples"] if item["sample_id"] == "custom-malformed")
         self.assertEqual(malformed["expected_decoding"]["decoder"]["name"], "lm_lab02_custom_app")

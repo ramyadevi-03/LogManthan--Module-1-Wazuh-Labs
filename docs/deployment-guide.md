@@ -49,4 +49,4 @@ Back up named volumes while services are stopped, and separately back up `.env` 
 
 ## Offline operation
 
-Vulnerability Detection requires current CTI content for fresh CVE matching. Initial feed initialization needs outbound HTTPS from the Manager; see the Lab 6 [offline feed guide](../labs/lab06-vulnerability-detection/offline-feed-guide.md). Offline operation is limited to already-cached feeds and previously captured evidence; it does not promise current vulnerability coverage.
+Vulnerability Detection requires current CTI content for fresh CVE matching. Initial feed initialization needs outbound HTTPS from the Manager; see the Lab 6 [offline feed guide](../06-Vulnerability-Detection/offline-feed-guide.md). Offline operation is limited to already-cached feeds and previously captured evidence; it does not promise current vulnerability coverage.

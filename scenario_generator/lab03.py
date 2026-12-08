@@ -14,7 +14,7 @@ from typing import Any
 
 LAB_ID = "lab03"
 LOG_SOURCE = "/var/log/lab/lab03/events.log"
-REFERENCE_OUTPUTS = "labs/lab03-rules-and-decoders/verified-rule-testing-outputs.json"
+REFERENCE_OUTPUTS = "03-Rules-and-Alert-Generation/validation/verified-rule-testing-outputs.json"
 FREQUENCY_RULE_ID = "100315"
 FREQUENCY_THRESHOLD = 4
 FREQUENCY_TIMEFRAME_SECONDS = 60

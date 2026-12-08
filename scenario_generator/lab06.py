@@ -48,7 +48,7 @@ def _read_live_references() -> dict[str, Any]:
     references: dict[str, Any] = {}
     for phase in ("pre-remediation", "post-remediation"):
         name = "verified-pre-remediation-inventory.json" if phase == "pre-remediation" else "verified-post-remediation-inventory.json"
-        path = root / "labs/lab06-vulnerability-detection" / name
+        path = root / "06-Vulnerability-Detection/validation" / name
         if not path.exists():
             raise RuntimeError(f"Lab 6 live reference capture is unavailable: {path}")
         data = json.loads(path.read_text(encoding="utf-8-sig"))

@@ -8,11 +8,10 @@ The initial commit should include the current non-ignored source and documentati
 
 - Root: `.dockerignore`, `.env.example`, `.gitignore`, `README.md`, `requirements.txt`.
 - Scenario, key-generation, grading, and tests: `scenario_generator/*.py`, `answer_key_generator/*.py`, `grading/*.py`, `tests/*.py`.
-- Dataset templates only: `datasets/templates/**`.
-- Infrastructure: Compose files, Dockerfiles, manager/agent configuration templates, and tracked `.gitkeep` placeholders.
-- Labs: all six lab guides, policies, controlled fixtures, scripts, tests, and sanitized verified reference evidence.
-- Integration contracts: `integration/logmanthan/**` and `integration/cyberrange/**`.
-- Operations: `scripts/*.ps1`, `scripts/*.sh`, and `scripts/*.py`.
+- Labs: all six numbered lab directories (`01-Agent-Monitoring-and-Log-Collection/` through `06-Vulnerability-Detection/`), including guides, `config/`, `scripts/`, `sample-data/`, `assessment/`, and `validation/` reference evidence.
+- Datasets: `datasets/README.md` and `datasets/templates/**`.
+- Integration contracts: `integration/logmanthan/**` and `integration/cyberrange/**` (including `lab-manifest.json`).
+- Shared operations: `scripts/*.ps1` and `scripts/*.sh`.
 - Handover documentation: `docs/*.md`, including this manifest.
 
 The initial candidate inventory contained 191 non-ignored files before this manifest was added. The current inventory has 192 candidates; `docs/.gitkeep` is an empty, redundant placeholder and is intentionally excluded because the Markdown files already keep `docs/` in Git. That leaves 191 intended release files. Regenerate the exact inventory immediately before staging with:

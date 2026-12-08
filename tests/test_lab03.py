@@ -22,7 +22,7 @@ class Lab03Tests(unittest.TestCase):
         self.assertEqual(provenance["dataset_type"], "synthetic_training_data")
         self.assertTrue(provenance["generated_from_verified_wazuh_reference"])
         self.assertTrue(provenance["expected_outputs_are_synthetic"])
-        self.assertEqual(provenance["reference_outputs"], "labs/lab03-rules-and-decoders/verified-rule-testing-outputs.json")
+        self.assertEqual(provenance["reference_outputs"], "03-Rules-and-Alert-Generation/validation/verified-rule-testing-outputs.json")
         events = {
             event["sample_id"]: event
             for session in self.scenario["sessions"]

@@ -41,12 +41,19 @@ services:
       - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.manager.pem:/etc/ssl/filebeat.pem:ro
       - ./wazuh-manager/config/wazuh_indexer_ssl_certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key:ro
       - ./wazuh-manager/config/wazuh_manager.conf:/wazuh-config-mount/etc/ossec.conf:ro
-      - ../labs/lab02-log-analysis/custom_decoder.xml:/var/ossec/etc/decoders/110_lab02_custom_decoder.xml:ro
-      - ../labs/lab02-log-analysis/custom_rule.xml:/var/ossec/etc/rules/110_lab02_custom_rule.xml:ro
-      - ../labs/lab03-rules-and-decoders/custom_rules.xml:/var/ossec/etc/rules/120_lab03_rules.xml:ro
-      - ../scripts:/lab-scripts:ro
-      - ../labs/lab02-log-analysis:/lab02:ro
-      - ../labs/lab03-rules-and-decoders:/lab03:ro
+      - ../02-Log-Analysis-and-Decoders/config/custom_decoder.xml:/var/ossec/etc/decoders/110_lab02_custom_decoder.xml:ro
+      - ../02-Log-Analysis-and-Decoders/config/custom_rule.xml:/var/ossec/etc/rules/110_lab02_custom_rule.xml:ro
+      - ../03-Rules-and-Alert-Generation/config/custom_rules.xml:/var/ossec/etc/rules/120_lab03_rules.xml:ro
+      - ../02-Log-Analysis-and-Decoders/scripts/lab02_logtest_capture.py:/lab-scripts/lab02_logtest_capture.py:ro
+      - ../02-Log-Analysis-and-Decoders/scripts/lab02_indexer_check.py:/lab-scripts/lab02_indexer_check.py:ro
+      - ../03-Rules-and-Alert-Generation/scripts/lab03_logtest_capture.py:/lab-scripts/lab03_logtest_capture.py:ro
+      - ../03-Rules-and-Alert-Generation/scripts/lab03_capture_builtin_rules.py:/lab-scripts/lab03_capture_builtin_rules.py:ro
+      - ../03-Rules-and-Alert-Generation/scripts/lab03_indexer_check.py:/lab-scripts/lab03_indexer_check.py:ro
+      - ../04-File-Integrity-Monitoring/scripts/lab04_capture.py:/lab-scripts/lab04_capture.py:ro
+      - ../05-Security-Configuration-Assessment/scripts/lab05_capture.py:/lab-scripts/lab05_capture.py:ro
+      - ../06-Vulnerability-Detection/scripts/lab06_capture.py:/lab-scripts/lab06_capture.py:ro
+      - ../02-Log-Analysis-and-Decoders:/lab02:ro
+      - ../03-Rules-and-Alert-Generation:/lab03:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -kfsS -u \"$$API_USERNAME:$$API_PASSWORD\" -X POST https://127.0.0.1:55000/security/user/authenticate >/dev/null"]
       interval: 30s
@@ -133,10 +140,10 @@ services:
       - lab-agent-config:/var/ossec/etc
       - lab04-files:/opt/logmanthan-labs/lab04/monitored
       - lab05-data:/opt/logmanthan-labs/lab05/live
-      - ../labs/lab05-configuration-assessment/policy/lab05_training.yml:/opt/logmanthan-labs/lab05/policy/lab05_training.yml:ro
-      - ../labs/lab05-configuration-assessment/fixtures:/opt/logmanthan-labs/lab05/fixtures:ro
-      - ../scripts/lab04_file_ops.py:/lab04-file-ops.py:ro
-      - ../scripts/lab05_ops.py:/lab05-ops.py:ro
+      - ../05-Security-Configuration-Assessment/config/lab05_training.yml:/opt/logmanthan-labs/lab05/policy/lab05_training.yml:ro
+      - ../05-Security-Configuration-Assessment/sample-data/fixtures:/opt/logmanthan-labs/lab05/fixtures:ro
+      - ../04-File-Integrity-Monitoring/scripts/lab04_file_ops.py:/lab04-file-ops.py:ro
+      - ../05-Security-Configuration-Assessment/scripts/lab05_ops.py:/lab05-ops.py:ro
       - ./agents/ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
     healthcheck:
       test: ["CMD-SHELL", "/var/ossec/bin/wazuh-control status | grep -q 'wazuh-agentd is running'"]
@@ -160,7 +167,7 @@ services:
     volumes:
       - lab06-data:/opt/logmanthan-labs/lab06
       - lab06-agent-config:/var/ossec/etc
-      - ../scripts/lab06_ops.py:/lab06-ops.py:ro
+      - ../06-Vulnerability-Detection/scripts/lab06_ops.py:/lab06-ops.py:ro
       - ./agents/lab06-ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
     healthcheck:
       test: ["CMD-SHELL", "/var/ossec/bin/wazuh-control status | grep -q 'wazuh-agentd is running'"]

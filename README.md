@@ -1,163 +1,221 @@
-# LogManthan Wazuh Labs
+# LogManthan — Module 1: Wazuh SIEM Labs
 
-Independent Wazuh SIEM training labs for the LogManthan AI SOC Certified Engineer course. This repository does not modify or depend on a LogManthan or CyberRange implementation.
+Lab-oriented repository for **Module 1 (Wazuh SIEM Labs)** of the **LogManthan AI SOC Certified Engineer** program. The module provides six hands-on Wazuh `4.14.11` labs, a centralized Docker Compose stack, deterministic synthetic student dataset/assessment generators, and an automated grading framework.
 
-## Status
+> **Scope note:** All six labs, Docker packaging, cohort provisioning, and automated grading are implemented and locally validated. Independent Linux server deployment, CyberRange/LogManthan API integration, student authentication, and 50-concurrent-user load testing remain pending integration work.
 
-- Lab 1 (Agent Monitoring and Log Collection): implemented and live-validated with one Wazuh 4.14.11 Linux reference agent.
-- Lab 2 (Log Analysis and Decoders): implemented and live-validated using native Wazuh Logtest, built-in decoders, a repository-managed custom decoder, and indexed reference-agent alerts.
-- Lab 3 (Security Rules and Alert Generation): implemented with native Wazuh Logtest evidence, narrowly scoped custom rules, and student-specific scenarios. Live Manager/Indexer alert validation is documented with captured evidence.
-- Lab 4 (File Integrity Monitoring): implemented and live-validated with actual reference-agent file operations, Manager and Indexer evidence, and synthetic student scenarios based on verified Wazuh outputs.
-- Lab 5 (Security Configuration Assessment): implemented and live-validated against controlled fixtures on the reference agent. Actual initial and remediated Wazuh API captures and scan-correlated alert evidence are included.
-- Lab 6 (Vulnerability Detection): implemented with a dedicated optional endpoint. The 82 initial vulnerability records consist of 41 CVEs each for `curl-minimal` and `libcurl-minimal`; no other package had a vulnerability record in that capture. The two fixed Amazon Linux RPMs were indexed and the post-upgrade current vulnerability state was empty; reset restored the vulnerable baseline. This is not a claim of general endpoint clearance, and no matching indexed CVE alert was found.
-- Docker deployment: manager, indexer, dashboard, and agent containers are healthy. A controlled event was collected and indexed as rule 5710, severity 5. The local dashboard is at `https://localhost:9443`.
-- Student scenarios for Labs 1 and 2 are synthetic and clearly marked as such. Lab 2 expected outputs are derived from, but remain distinct from, the verified native Wazuh reference output.
-- A Dockerized cohort utility provisions six synthetic labs per student without overwriting existing cohorts. It does not create Wazuh agents, implement student authentication, or ingest JSON into Wazuh.
+---
 
-## Requirements
+## 1. Module overview
 
-- Python 3.10+ (standard library only) for optional local development; cohort generation, grading and regression validation are also available through the pinned Docker utility image.
-- Docker Desktop with the Linux engine enabled, Docker Compose v2, 4 CPU cores, 8 GB RAM and 50 GB free disk for the Wazuh single-node stack.
-- WSL 2 with `vm.max_map_count=262144` for Docker Desktop on Windows.
+Module 1 trains SOC analysts on core Wazuh SIEM workflows across six progressive labs:
 
-The development host is Windows 11 x64 with 15.73 GB RAM and 12 logical processors. Docker reports 7.622 GiB in its WSL VM; Windows free physical RAM was 2.07 GiB after startup, so additional resource headroom is limited. The dashboard uses loopback port 9443 to avoid an existing Keycloak listener on 8443. See [infrastructure validation notes](docs/infrastructure.md).
+1. Agent monitoring and log collection.
+2. Log analysis, pre-decoding, built-in decoders, and custom decoders.
+3. Custom rule hierarchies, severity assignment, and frequency/source correlation.
+4. File Integrity Monitoring (FIM / `syscheck`).
+5. Security Configuration Assessment (SCA) and compliance remediation.
+6. Syscollector inventory and Vulnerability Detection (CVE/CVSS remediation).
 
-## Generate and grade training scenarios
+## 2. Learning objectives
 
-From the repository root in PowerShell:
+By completing Module 1, learners can:
 
-```powershell
-python -m scenario_generator.generate --student-id student-001 --lab-id lab01 --seed 20261203 --students 2
-python -m scenario_generator.generate --student-id student-001 --lab-id lab02 --seed 20261204 --students 2
-python -m scenario_generator.generate --student-id lab03-student-101 --lab-id lab03 --seed 20261204 --students 2
-python -m scenario_generator.generate --student-id lab04-student-001 --lab-id lab04 --seed 20261204 --students 2
-python -m scenario_generator.generate --student-id lab05-student-001 --lab-id lab05 --seed 20261205 --students 2
-python -m scenario_generator.generate --student-id lab06-student-001 --lab-id lab06 --seed 20261207 --students 2
-python -m unittest discover -s tests -v
-python -m grading.grade --student-id lab03-student-101 --lab-id lab03 --answers path\to\submission.json
+- Verify Wazuh agent enrollment, connectivity, and log-collection pipelines.
+- Trace logs through Wazuh pre-decoding, decoding, field extraction, and rule evaluation.
+- Author and validate parent/child, level-0 suppression, and frequency-correlated Wazuh rules.
+- Investigate real-time FIM events (`added`, `modified`, `deleted`), file hashes, permissions, and ownership changes.
+- Evaluate SCA policies (`all`/`any`/`none`), interpret API scores vs alert history, and remediate failing controls.
+- Analyze Syscollector package inventory, CVE/CVSS findings, controlled RPM remediation, and baseline restoration.
+
+## 3. Architecture diagram
+
+```text
++-----------------------------------------------------------------------------------+
+| Instructor-Controlled Shared Stack (infrastructure/docker-compose.yml, 127.0.0.1) |
+|                                                                                   |
+|  +------------------+     TCP 1514/1515     +------------------+                  |
+|  | wazuh.agent (001)| --------------------> |                  |   Filebeat       |
+|  | lab-linux-agent  |                       |  wazuh.manager   | ------------+    |
+|  +------------------+                       |     4.14.11      |             |    |
+|                                             |  API :55000      |             v    |
+|  +------------------------------+  1514/15  +------------------+   +------------+ |
+|  | lab06-vulnerable-endpoint    | -------->                        | wazuh.     | |
+|  | (002, profile: lab06)        |                                  | indexer    | |
+|  +------------------------------+           +------------------+   | :9200      | |
+|                                             | wazuh.dashboard  | <-+------------+ |
+|                                             | https://...:9443 |                  |
++---------------------------------------------+------------------+------------------+
+
++-----------------------------------------------------------------------------------+
+| Isolated On-Demand Utility Containers (profile: tools, network_mode: none)       |
+|                                                                                   |
+|  lab-provisioner ---> datasets/cohorts/<cohort-id>/students/                      |
+|                  ---> answer_key_generator/keys/cohorts/<cohort-id>/ (separate)   |
+|  lab-grader      ---> grading/reports/<cohort-id>/<student-id>/<lab-id>/          |
+|  lab-validator   ---> tests/ (automated regression suite)                         |
++-----------------------------------------------------------------------------------+
 ```
 
-Batch IDs are `student-001` and `student-002` when the supplied ID ends in a number. The same seed and arguments reproduce the same student files. Student scenarios and questions are written to `datasets/generated/`; answer keys are written separately to the ignored `answer_key_generator/keys/` directory.
-The single-lab generator refuses to replace an existing student/lab pack by default; add `--overwrite-existing` only when intentionally regenerating that exact pack and its instructor key.
-Lab 1 may be based on a verified Wazuh alert using `--reference-alert path\to\alert.json`; scenario events remain synthetic and provenance records the reference. Lab 2 generation writes student-visible scenario, question, decoded-output, and metadata files under `datasets/generated/<student-id>/lab02/`. Instructor keys are kept separately under the ignored `answer_key_generator/keys/` directory.
+## 4. Six-lab navigation
 
-To check the 50-student generation path:
+| # | Lab Directory | Title | Key Wazuh Capability | Guide Links |
+|---:|---|---|---|---|
+| 1 | [01-Agent-Monitoring-and-Log-Collection](01-Agent-Monitoring-and-Log-Collection/README.md) | Agent Monitoring and Log Collection | Agent enrollment, `/var/log/lab/auth.log`, rule `5710` | [Student](01-Agent-Monitoring-and-Log-Collection/student-guide.md) · [Instructor](01-Agent-Monitoring-and-Log-Collection/instructor-guide.md) · [Assessment](01-Agent-Monitoring-and-Log-Collection/assessment/assessment.md) |
+| 2 | [02-Log-Analysis-and-Decoders](02-Log-Analysis-and-Decoders/README.md) | Log Analysis and Decoders | Built-in decoders, `lm_lab02_custom_app_fields`, `wazuh-logtest` | [Student](02-Log-Analysis-and-Decoders/student-guide.md) · [Instructor](02-Log-Analysis-and-Decoders/instructor-guide.md) · [Assessment](02-Log-Analysis-and-Decoders/assessment/assessment.md) |
+| 3 | [03-Rules-and-Alert-Generation](03-Rules-and-Alert-Generation/README.md) | Rules and Alert Generation | Custom rule tree (`100310`–`100315`), frequency & source correlation | [Student](03-Rules-and-Alert-Generation/student-guide.md) · [Instructor](03-Rules-and-Alert-Generation/instructor-guide.md) · [Assessment](03-Rules-and-Alert-Generation/assessment/assessment.md) |
+| 4 | [04-File-Integrity-Monitoring](04-File-Integrity-Monitoring/README.md) | File Integrity Monitoring | Real-time `syscheck`, hashes, permissions, UID/GID (`554`/`550`/`553`) | [Student](04-File-Integrity-Monitoring/student-guide.md) · [Instructor](04-File-Integrity-Monitoring/instructor-guide.md) · [Assessment](04-File-Integrity-Monitoring/assessment/assessment.md) |
+| 5 | [05-Security-Configuration-Assessment](05-Security-Configuration-Assessment/README.md) | Security Configuration Assessment | Custom SCA policy (`logmanthan_lab05_sca_v1`), 20% -> 100% remediation | [Student](05-Security-Configuration-Assessment/student-guide.md) · [Instructor](05-Security-Configuration-Assessment/instructor-guide.md) · [Assessment](05-Security-Configuration-Assessment/assessment/assessment.md) |
+| 6 | [06-Vulnerability-Detection](06-Vulnerability-Detection/README.md) | Vulnerability Detection | Syscollector, CTI `CVE-2023-38545`, RPM upgrade & baseline reset | [Student](06-Vulnerability-Detection/student-guide.md) · [Instructor](06-Vulnerability-Detection/instructor-guide.md) · [Assessment](06-Vulnerability-Detection/assessment/assessment.md) |
 
-```powershell
-python -m scenario_generator.generate --student-id student-001 --lab-id lab01 --seed 20261203 --students 50 --output datasets/generated-50
-```
+## 5. Repository structure
 
-For Lab 2 cohort checks, use separate temporary scenario and key roots so the existing instructor keys remain untouched:
+- `01-Agent-Monitoring-and-Log-Collection/` .. `06-Vulnerability-Detection/`: Self-contained lab documentation, `config/`, `scripts/`, `sample-data/`, `assessment/`, and `validation/` evidence.
+- `infrastructure/`: [`docker-compose.yml`](infrastructure/docker-compose.yml), utility [`Dockerfile`](infrastructure/tools/Dockerfile), Wazuh Manager/Indexer/Dashboard templates, and agent `ossec.conf` configs.
+- `scenario_generator/`, `answer_key_generator/`, `grading/`: Standard-library Python modules for deterministic student scenarios, isolated answer keys, and automated grading.
+- `datasets/`: Tracked schema templates ([`datasets/README.md`](datasets/README.md)) and Git-ignored generated/cohort outputs.
+- `scripts/`: Shared stack lifecycle, health, provisioning, grading, reset, and validation scripts (`*.sh`, `*.ps1`).
+- `tests/`: Automated regression suite (`53` unit tests).
+- `integration/`: CyberRange handover docs, [`lab-manifest.json`](integration/cyberrange/lab-manifest.json), and LogManthan integration contract.
+- `docs/`: Deployment, infrastructure, resource, security, provisioning, grading, validation, and handover guides.
 
-```powershell
-python -m scenario_generator.generate --student-id student-001 --lab-id lab02 --seed 20261204 --students 50 --output $env:TEMP\wazuh-lab02-students --answer-keys $env:TEMP\wazuh-lab02-keys
-```
+## 6. Prerequisites & infrastructure requirements
 
-Lab 3 50-student validation also uses separate temporary scenario and instructor-key roots:
+- **Container host**: Linux host with Docker Engine & Compose v2 (or Windows with Docker Desktop Linux/WSL 2 backend).
+- **Compute & storage**: Minimum 4 CPU cores, 8 GB RAM, 50 GB free disk, and `vm.max_map_count=262144`.
+- **Optional local Python**: Python 3.10+ (standard library only; no third-party dependencies in [`requirements.txt`](requirements.txt)).
+- **Pinned images**: `wazuh/wazuh-manager:4.14.11`, `wazuh/wazuh-indexer:4.14.11`, `wazuh/wazuh-dashboard:4.14.11`, `wazuh/wazuh-agent:4.14.11`, `wazuh/wazuh-certs-generator:0.0.5`, `python:3.12.12-alpine3.22`.
 
-```powershell
-python -m scenario_generator.generate --student-id lab03-student-001 --lab-id lab03 --seed 20261204 --students 50 --output $env:TEMP\wazuh-lab03-students --answer-keys $env:TEMP\wazuh-lab03-keys
-```
+See [`docs/resource-requirements.md`](docs/resource-requirements.md) and [`docs/infrastructure.md`](docs/infrastructure.md).
 
-Lab 4 uses separate temporary output and key roots for a 50-student validation:
+## 7. Quick-start installation
 
-```powershell
-python -m scenario_generator.generate --student-id lab04-student-001 --lab-id lab04 --seed 20261204 --students 50 --output $env:TEMP\wazuh-lab04-students --answer-keys $env:TEMP\wazuh-lab04-keys
-```
-
-Lab 5 uses actual, checked-in Wazuh reference captures as provenance, while each student assessment and its file configurations are generated synthetic data. Use separate output and instructor-key roots for cohort validation:
-
-```powershell
-python -m scenario_generator.generate --student-id lab05-student-001 --lab-id lab05 --seed 20261205 --students 50 --output $env:TEMP\wazuh-lab05-students --answer-keys $env:TEMP\wazuh-lab05-keys
-```
-
-## Start the local Wazuh stack
-
-1. Enable Docker Desktop's Linux engine and configure `vm.max_map_count=262144` inside its WSL 2 environment.
-2. Run `.\scripts\initialize-secrets.ps1` to generate three distinct cryptographic 64-character hexadecimal passwords in a Git-ignored `.env`.
-3. Follow [docs/infrastructure.md](docs/infrastructure.md). `scripts\start.ps1` generates certificates and credential hashes using the pinned official tools. The Compose file uses loopback-only host bindings.
-4. Run `.\scripts\start.ps1`, `.\scripts\health.ps1`, and `.\scripts\stop.ps1` from PowerShell.
-
-The Lab 6 agent is optional: run `.\scripts\start.ps1 -EnableLab06` to include it. On Linux, use `bash scripts/setup.sh`, `bash scripts/start.sh`, and `bash scripts/health.sh`; set `ENABLE_LAB06=1` when starting Lab 6. See [docs/deployment-guide.md](docs/deployment-guide.md).
-
-The local dashboard URL is [https://localhost:9443](https://localhost:9443) (self-signed certificate warning expected).
-
-Do not use the development stack on a production host. No public bind addresses are configured.
-
-## Lab 1
-
-See [labs/lab01-agent-monitoring/README.md](labs/lab01-agent-monitoring/README.md) for student/instructor materials, dataset provenance, and assessment details.
-
-## Lab 2
-
-See [labs/lab02-log-analysis/README.md](labs/lab02-log-analysis/README.md) for the student and instructor guides, native decoder evidence, sample logs, custom decoder configuration, and validation commands. Run `.\scripts\validate-lab02.ps1`; add `-RequireIndexedAlert` to verify a live custom-decoder alert in the Indexer. Use `.\scripts\generate-lab02-event.ps1 -LogLine 'Dec 04 09:13:15 lab-linux-agent lmapp: user=labuser srcip=10.12.4.26 app=ledger action=login status=failed'` to append one harmless controlled event. `.\scripts\reset-lab02.ps1` rotates only the Lab 2 event file and retains an archive.
-
-## Lab 3
-
-See [labs/lab03-rules-and-decoders/README.md](labs/lab03-rules-and-decoders/README.md) for the guides, captured built-in rules and Logtest output, custom rule configuration, sample logs, and grading methodology. Run `.\scripts\validate-lab03.ps1` for Manager and native Logtest validation. The separate `.\scripts\generate-lab03-event.ps1` and `.\scripts\reset-lab03.ps1` scripts operate only on `/var/log/lab/lab03/events.log`; they do not delete alert history or Docker volumes.
-
-## Lab 4
-
-See [labs/lab04-file-integrity-monitoring/README.md](labs/lab04-file-integrity-monitoring/README.md) for all Lab 4 materials and actual reference evidence. Run `.\scripts\validate-lab04.ps1` to exercise file creation, modification, deletion, permission and ownership changes, then verify Manager/Indexer ingestion and agent restart persistence. `.\scripts\reset-lab04.ps1` removes only `lab04-*` files in the dedicated FIM directory; it preserves Docker volumes and alert history.
-
-## Lab 5
-
-See [labs/lab05-configuration-assessment/README.md](labs/lab05-configuration-assessment/README.md) for beginner-facing guides, the custom policy, controlled fixtures, and verified Wazuh API/Indexer captures. Run `.\scripts\validate-lab05.ps1` to apply the insecure fixture, capture the initial SCA scan, remediate only the Lab 5 fixture, rescan, and capture the before/after results. `.\scripts\reset-lab05.ps1` restores only the isolated Lab 5 volume to the initial training state; it does not delete alerts or Docker volumes.
-
-## Lab 6
-
-See [labs/lab06-vulnerability-detection/README.md](labs/lab06-vulnerability-detection/README.md) for the dedicated vulnerable endpoint, live Syscollector/feed evidence, remediation, synthetic CVE scenarios and grading. Run `.\scripts\validate-lab06.ps1` for package and vulnerability inventory capture. `.\scripts\reset-lab06.ps1` restores only the isolated Lab 6 endpoint to its controlled package state.
-
-## Future integration
-
-The `integration/logmanthan/` and `integration/cyberrange/` directories define later integration contracts only. Centralized identity, Keycloak, per-student data isolation, ingestion, dashboard access control, and concurrent-user validation are out of scope until the integration phase.
-
-## Independent Linux testing server workflow
-
-These commands assume the reviewed repository has been securely copied to `/opt/LogManthan-Wazuh-Labs`; do not clone from an unpublished or unapproved remote. The host needs Docker Engine, Compose v2, OpenSSL, curl, at least 4 CPU cores, 8 GB RAM and 50 GB free disk. Check capacity before deployment:
+On Linux:
 
 ```bash
-cd /opt/LogManthan-Wazuh-Labs
-nproc
-free -h
-df -h .
-docker version
-docker compose version
 sudo sysctl -w vm.max_map_count=262144
 chmod +x scripts/*.sh
+bash scripts/setup.sh
 ```
 
-Initialize local secrets/certificates, start the instructor-controlled stack, and check readiness:
+On Windows PowerShell:
+
+```powershell
+.\scripts\initialize-secrets.ps1
+```
+
+`setup.sh` / `initialize-secrets.ps1` create three distinct random hexadecimal passwords in a Git-ignored `.env` file and render runtime Wazuh configurations and TLS certificates without committing secrets.
+
+## 8. Docker deployment
+
+Start the shared stack (add `-EnableLab06` or `ENABLE_LAB06=1` to include the optional Lab 6 agent `002`):
 
 ```bash
-bash scripts/setup.sh
+# Linux
 bash scripts/start.sh
+ENABLE_LAB06=1 bash scripts/start.sh
 bash scripts/health.sh
 bash scripts/validate-labs.sh
 ```
 
-`start.sh` runs setup as well, so the explicit setup step is safe to repeat. To include the dedicated Lab 6 endpoint, use `ENABLE_LAB06=1 bash scripts/start.sh` instead of the standard start command. Services bind to loopback; for a remote instructor Dashboard session, use an SSH tunnel such as `ssh -L 9443:127.0.0.1:9443 instructor@your-linux-host` rather than opening the Dashboard publicly.
+```powershell
+# Windows PowerShell
+.\scripts\start.ps1
+.\scripts\start.ps1 -EnableLab06
+.\scripts\health.ps1
+```
 
-Provision student data and grade a submitted JSON file with the isolated utility image:
+- Local Dashboard URL: `https://localhost:9443` (bound to `127.0.0.1` only; self-signed TLS warning expected).
+- Routine stop (preserves Docker volumes and alert history): `bash scripts/stop.sh` or `.\scripts\stop.ps1`.
+- Destructive volume cleanup (never routine): `CONFIRM_CLEANUP=DELETE_WAZUH_LAB_VOLUMES bash scripts/cleanup.sh`.
+
+See [`docs/deployment-guide.md`](docs/deployment-guide.md).
+
+## 9. Lab execution
+
+Each lab operates in two complementary modes:
+
+- **Instructor-led live demonstrations** on the shared reference stack (`wazuh.agent` `001` or `lab06-vulnerable-endpoint` `002`), using the validation, event-generation, and reset scripts inside each lab's `scripts/` directory or `bash scripts/reset-lab.sh <lab02..lab06> --confirm`.
+- **Individual student investigations** using synthetic JSON scenario and question packs.
+
+Run the full automated regression suite locally or via the `lab-validator` container:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## 10. Student provisioning
+
+Provision a full 50-student × 6-lab cohort (300 datasets, 300 assessments, 300 separate instructor keys) using the isolated `lab-provisioner` container:
 
 ```bash
-bash scripts/provision-students.sh --student-id student-001 --students 50 --seed 20261207 --cohort-id soc-2026-01
+bash scripts/provision-students.sh \
+  --student-id student-001 \
+  --students 50 \
+  --seed 20261207 \
+  --cohort-id soc-2026-01
+```
+
+- Student packs: `datasets/cohorts/<cohort-id>/students/<student-id>/lab01..lab06/` + `cohort-manifest.json`
+- Instructor keys: `answer_key_generator/keys/cohorts/<cohort-id>/<student-id>/lab01..lab06/answer-key.json`
+- Single-lab development generation: `python -m scenario_generator.generate --student-id student-001 --lab-id lab01 --seed 20261203 --students 2`
+
+See [`docs/student-provisioning-guide.md`](docs/student-provisioning-guide.md).
+
+## 11. Assessment and grading
+
+Grade a student JSON submission against the isolated instructor key:
+
+```bash
 bash scripts/grade-student.sh student-001 lab06 soc-2026-01 /srv/secure-submissions/student-001/lab06.json
 ```
 
-Student packs are written to `datasets/cohorts/<cohort-id>/students/`; instructor keys remain under `answer_key_generator/keys/cohorts/<cohort-id>/`. The grading command is instructor-side and the submission path must not be exposed as a shared writable directory. Authentication, per-student delivery, and submission APIs are not implemented. Students investigate their own generated JSON pack through an approved delivery mechanism; JSON is not automatically ingested or searchable in Wazuh. Instructor-led live demonstrations use the guides under `labs/` and the shared reference stack. Do not give students Docker or reset access. `validate-labs.sh` checks Compose configuration, runs automated tests, and reports service status; it does not execute every lab's native live workflow.
+Or locally in Python:
 
-After all users have finished, an instructor may reset one supported shared lab state, for example. Lab 6 must have been started with `ENABLE_LAB06=1`:
-
-```bash
-bash scripts/reset-lab.sh lab06 --confirm
-bash scripts/stop.sh
+```powershell
+python -m grading.grade --student-id lab03-student-101 --lab-id lab03 --answers path\to\submission.json
 ```
 
-Reset is instructor-only and affects the shared endpoint; coordinate it so it cannot interrupt students. Stop preserves volumes and alert history. Destructive cleanup is not routine shutdown and requires explicit confirmation:
+Grading reports are saved under `grading/reports/` (Git-ignored). Keys belonging to another student or lab are rejected. See [`docs/grading-integration-guide.md`](docs/grading-integration-guide.md).
 
-```bash
-CONFIRM_CLEANUP=DELETE_WAZUH_LAB_VOLUMES bash scripts/cleanup.sh
-```
+## 12. CyberRange integration
 
-Student datasets and instructor keys are separate, and existing cohort IDs are refused unless `--overwrite-existing` is explicitly supplied. For delivery and security boundaries see [student provisioning](docs/student-provisioning-guide.md), [security and isolation](docs/security-and-isolation.md), and the [validation report](docs/validation-report.md).
+CyberRange integration documentation and the machine-readable consolidated manifest live in:
+
+- [`integration/cyberrange/README.md`](integration/cyberrange/README.md)
+- [`integration/cyberrange/lab-manifest.json`](integration/cyberrange/lab-manifest.json)
+- [`docs/cyberrange-integration-guide.md`](docs/cyberrange-integration-guide.md)
+- [`integration/logmanthan/README.md`](integration/logmanthan/README.md)
+
+## 13. Security considerations
+
+- All host-published ports (`1514`, `1515`, `514/udp`, `9200`, `9443`, `55000`) bind to `127.0.0.1` only.
+- Utility containers (`lab-provisioner`, `lab-grader`, `lab-validator`) run with `network_mode: none`, `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges: true`, and no Docker socket mount.
+- `.env`, private keys, TLS certificates, generated datasets, instructor answer keys, and grading reports are excluded by [`.gitignore`](.gitignore) and [`.dockerignore`](.dockerignore).
+- **Important**: Student identity, authenticated API delivery, and cross-student authorization are **not** implemented yet; do not grant students shell, Docker, Dashboard, or key-directory access. See [`docs/security-and-isolation.md`](docs/security-and-isolation.md).
+
+## 14. Troubleshooting
+
+- Check service health: `.\scripts\health.ps1` or `bash scripts/health.sh`.
+- Verify `vm.max_map_count=262144` if `wazuh.indexer` exits on startup.
+- Port `9443` is used for Wazuh Dashboard to avoid conflicting with Keycloak on `8443`.
+- Consult each lab's `troubleshooting.md` for lab-specific issues (`wazuh-logtest`, FIM baseline timing, SCA `not applicable` container checks, and Lab 6 CTI reconciliation).
+
+## 15. Known limitations
+
+- No CyberRange/LogManthan API, Keycloak authentication, submission API, or cross-student isolation test exists yet.
+- Generated student JSON packs are not automatically ingested or searchable in Wazuh or LogManthan.
+- Fresh-stack independent Linux server deployment and 50-concurrent-user application load tests remain pending (existing 5/10/25/50-thread checks tested only in-container grading function throughput).
+- Lab 6 offline CTI snapshots are not redistributed; initial CVE matching requires Manager CTI access or an approved cached snapshot.
+
+See [`docs/known-limitations.md`](docs/known-limitations.md) and [`docs/validation-report.md`](docs/validation-report.md).
+
+## 16. Current readiness status
+
+| Area | Status | Notes |
+|---|---|---|
+| Six Wazuh SIEM labs (`01`–`06`) | Completed & locally validated | Native captures, configs, guides, sample data, and reset/validation workflows included. |
+| Docker Compose & utility packaging | Completed & validated | `wazuh/wazuh-*:4.14.11` + isolated `tools` image; verified with `compose config` and `tools` tests. |
+| Scenario, answer-key & grading suite | Completed & verified | 53 automated regression tests pass; 50-student × 6-lab cohort provisioning & grading verified. |
+| Independent Linux server & fresh stack | Pending | Next-phase operational validation. |
+| CyberRange / LogManthan API integration | Pending | Handover contracts and `lab-manifest.json` delivered; auth, delivery, and 50-user load tests pending. |

@@ -15,8 +15,8 @@ LAB_ID = "lab05"
 POLICY_ID = "logmanthan_lab05_sca_v1"
 POLICY_NAME = "LogManthan Lab 5 Controlled Configuration Assessment"
 LIVE_ROOT = "/opt/logmanthan-labs/lab05/live"
-REFERENCE_INITIAL = Path(__file__).resolve().parents[1] / "labs/lab05-configuration-assessment/verified-initial-assessment.json"
-REFERENCE_REMEDIATED = Path(__file__).resolve().parents[1] / "labs/lab05-configuration-assessment/verified-post-remediation-assessment.json"
+REFERENCE_INITIAL = Path(__file__).resolve().parents[1] / "05-Security-Configuration-Assessment/validation/verified-initial-assessment.json"
+REFERENCE_REMEDIATED = Path(__file__).resolve().parents[1] / "05-Security-Configuration-Assessment/validation/verified-post-remediation-assessment.json"
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")
 
 CHECKS: tuple[dict[str, Any], ...] = (
